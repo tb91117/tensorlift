@@ -114,7 +114,7 @@ class PythonScanner:
     def add(self, rule: Rule, node: ast.AST, symbol: str, confidence: str = "high") -> None:
         line = getattr(node, "lineno", 1)
         col = getattr(node, "col_offset", 0) + 1
-        key = (line, rule.id, symbol)
+        key = (line, rule.id) if rule.kind == "u16-math" else (line, rule.id, symbol)
         if key in self._seen or self._ignored(line, rule.id):
             return
         self._seen.add(key)

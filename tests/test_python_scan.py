@@ -245,3 +245,10 @@ def test_suppression_of_other_rule_keeps_finding():
 
 def test_syntax_error_is_skipped():
     assert rules("def broken(:\n") == []
+
+
+def test_u16_trap_once_per_line():
+    assert rules("""
+        import bittensor as bt
+        U16_MAX = 65535
+    """) == ["TL041"]

@@ -22,7 +22,6 @@ REQ = re.compile(
     r"(\[[^\]]*\])?"
     r"((?:\s*(?:===|==|~=|!=|<=|>=|<|>)\s*[0-9][\w.*+!]*\s*,?)*)"
     r"(?![\w./-])",
-    re.I,
 )
 POETRY = re.compile(
     r"^\s*[\"']?(bittensor(?:[-_](?:cli|wallet))?)[\"']?\s*=\s*"
@@ -212,10 +211,17 @@ class TextScanner:
     def _scan_requirement_text(self, text: str, line: int, quoted_only: bool = False) -> None:
         stripped = text.split("#", 1)[0] if not quoted_only else text
         if quoted_only:
-            for q in re.finditer(r"[\"']([^\"']*bittensor[^\"']*)[\"']", stripped, re.I):
-                for m in REQ.finditer(q.group(1)):
-                    self._pin(m.group(1), m.group(2) or "", m.group(3) or "", line, q.start(1) + m.start() + 1)
+            # A quoted requirement is the whole string: "bittensor==10.3.0", not "a Bittensor subnet".
+            for q in re.finditer(r"[\"']\s*(bittensor[^\"']*)[\"']", stripped):
+                m = REQ.match(q.group(1))
+                rest = q.group(1)[m.end() :].strip() if m else ""
+                if m and (not rest or rest.startswith(";")):  # allow an environment marker
+                    self._pin(m.group(1), m.group(2) or "", m.group(3) or "", line, q.start(1) + 1)
             return
+        if self.ftype != "requirements":
+            # pip/uv/poetry lines in scripts and docs: only what follows the install verb
+            verb = re.search(r"\b(install|add)\b", stripped)
+            stripped = stripped[verb.end() :] if verb else ""
         for m in REQ.finditer(stripped):
             after = stripped[m.end() :].lstrip()
             if after.startswith("@"):

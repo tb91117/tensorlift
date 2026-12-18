@@ -121,3 +121,14 @@ def test_classify():
     assert classify("ecosystem.config.js") == ("shell", "scripts")
     assert classify("image.png") is None
     assert classify(".env") is None  # real env files are never read
+
+
+def test_prose_is_not_a_requirement():
+    assert scan("setup.py", 'description="Data Universe is a Bittensor subnet for data",\n') == []
+    assert scan("README.md", "Install Bittensor with pip first, then run the miner.\n") == []
+    assert scan("setup.py", "install_requires=[\"bittensor>=10,<11; python_version>='3.10'\"]\n")[0].rule == "TL050"
+
+
+def test_pip_line_in_docs():
+    got = [f.rule for f in scan("README.md", "```\npip install bittensor==10.4.0 numpy\n```\n")]
+    assert got == ["TL050"]
