@@ -45,6 +45,7 @@ packages = ["src/tensorlift"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "scripts", "docs", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+exclude = ["docs/media", "docs/index.html", "docs/.nojekyll"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

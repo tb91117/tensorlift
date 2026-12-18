@@ -19,6 +19,9 @@ pm2 and systemd configs, Markdown) and reports every place that uses the old SDK
 It needs no GPU, no TAO, no wallet, no network access and no bittensor install: it reads code, it never
 runs it. It works on Windows too (bittensor 11 itself does not).
 
+Demo and pitch video (first draft, 91 s): [tb91117.github.io/tensorlift](https://tb91117.github.io/tensorlift/)
+(file: [docs/media/tensorlift-draft.mp4](docs/media/tensorlift-draft.mp4)).
+
 > Status: **v0.1, hackathon prototype** (2026 Bittensor Global Hackathon, Developer Tools &
 > Infrastructure track). `scan` works today; `apply` (automatic rewrites) and `verify` are next, see
 > the roadmap.

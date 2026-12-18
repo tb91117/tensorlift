@@ -66,7 +66,7 @@ def iter_files(root: Path, exclude: list[str] | None = None):
 def scan_path(path: str | os.PathLike, exclude: list[str] | None = None, catalog: Catalog | None = None) -> ScanResult:
     cat = catalog or load()
     root = Path(path)
-    result = ScanResult(root=str(root))
+    result = ScanResult(root=root.as_posix())
     code_findings = 0
     for file, rel in iter_files(root, exclude):
         kind = classify(rel)
