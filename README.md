@@ -77,7 +77,18 @@ scans clean, and that is a test.
 ## Real subnets
 
 `scripts/evidence.py` scans public subnet repos at pinned commits in CI (read-only: no forks, issues or
-pull requests). Results: [docs/evidence.md](docs/evidence.md).
+pull requests). First run, December 18 ([docs/evidence.md](docs/evidence.md)):
+
+| Repo | Findings | rewrite | review | redesign | Files with findings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SN13 Data Universe (`bittensor==10.3.0`) | 816 | 767 | 27 | 22 | 51 of 165 |
+| SN50 Synth (`bittensor==10.4.1`) | 540 | 353 | 165 | 22 | 46 of 161 |
+| SN33 Conversation Genome (`bittensor==10.3.0`) | 545 | 433 | 98 | 14 | 56 of 193 |
+| Official subnet template (archived) | 400 | 320 | 62 | 18 | 26 of 50 |
+
+57% of the findings are `bt.logging` calls (one mechanical rewrite); the 76 `redesign` findings show
+where the real work is (the Axon/Dendrite/Synapse layer and the mocks), and 21% sit in docs, scripts
+and configs that a code-only search would miss.
 
 ## Usage
 
