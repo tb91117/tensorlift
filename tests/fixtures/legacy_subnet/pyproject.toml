@@ -1,0 +1,7 @@
+[project]
+name = "legacy-subnet"
+version = "0.1.0"
+dependencies = [
+    "bittensor[torch]>=9.10,<11",
+    "bittensor-wallet>=4.0",
+]

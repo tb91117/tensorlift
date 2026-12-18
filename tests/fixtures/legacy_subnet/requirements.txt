@@ -1,0 +1,5 @@
+# synthetic fixture
+bittensor==10.3.0
+bittensor-cli==9.12.1
+torch>=2.1
+numpy

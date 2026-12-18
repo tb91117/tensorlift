@@ -1,0 +1,8 @@
+tensorlift
+Copyright 2026 tensorlift contributors
+
+This product includes data derived from the Bittensor documentation and SDK
+source code (https://github.com/RaoFoundation/subtensor and
+https://github.com/RaoFoundation/bittensor), licensed under the Apache License,
+Version 2.0: the table rows of docs/migration.mdx in src/tensorlift/data/guide.json
+and the public API member lists in src/tensorlift/data/api.json.

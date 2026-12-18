@@ -1,0 +1,30 @@
+[
+  {
+    "name": "data-universe",
+    "repo": "macrocosm-os/data-universe",
+    "sha": "45adf5a142a19194b30f438f26bb050812911a3e",
+    "subnet": "SN13 Data Universe",
+    "license": "MIT"
+  },
+  {
+    "name": "synth-subnet",
+    "repo": "synthdataco/synth-subnet",
+    "sha": "769abfd8e9041480647e48cfe09e27d53cbc2782",
+    "subnet": "SN50 Synth",
+    "license": "MIT"
+  },
+  {
+    "name": "conversation-genome",
+    "repo": "afterpartyai/bittensor-conversation-genome-project",
+    "sha": "65f0275ff67c40c0291f0deb6539e5bfdc799f7f",
+    "subnet": "SN33 Conversation Genome",
+    "license": "MIT"
+  },
+  {
+    "name": "subnet-template",
+    "repo": "RaoFoundation/bittensor-subnet-template",
+    "sha": "539b77c30d60dea236ab1c48a3bde7f495caf516",
+    "subnet": "the official subnet template (archived July 2026)",
+    "license": "MIT"
+  }
+]

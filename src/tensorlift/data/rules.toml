@@ -1,0 +1,558 @@
+# tensorlift rule catalog: hand-written rules.
+#
+# Most Subtensor-method and metagraph rules are generated from the official
+# migration guide's tables (data/guide.json) and from the v10/v11 API snapshot
+# (data/api.json). The rules below cover what those tables cannot express:
+# imports, removed top-level names, keyword arguments, silent behaviour changes,
+# requirement pins, environment variables and btcli usage in scripts.
+#
+# Fields
+#   id       stable identifier (TLxxx), used in reports, suppressions and SARIF
+#   kind     how the rule matches (see src/tensorlift/catalog.py)
+#   action   rewrite  = mechanical change with a direct v11 equivalent
+#            review   = behaviour or units change; a person must check the result
+#            redesign = no v11 equivalent; the code must be rebuilt
+#   v11      what to write instead
+#   guide    anchor in https://bittensor.com/docs/migration
+#
+# Guide text quoted here is from RaoFoundation/subtensor docs/migration.mdx (Apache-2.0).
+
+# ---------------------------------------------------------------- imports
+
+[[rule]]
+id = "TL001"
+kind = "import"
+modules = ["bittensor.core", "bittensor.utils", "bittensor.extras"]
+title = "Import from a v10 module path that does not exist in v11"
+action = "rewrite"
+v11 = "import from the top-level package (`import bittensor as bt`) or its v11 modules (bittensor.wallet, bittensor.intents, bittensor.http_auth, ...)"
+guide = "the-model-change-in-one-example"
+note = "bittensor 11 has no bittensor.core, bittensor.utils or bittensor.extras packages."
+
+[[rule]]
+id = "TL002"
+kind = "import"
+modules = ["bittensor_wallet"]
+title = "bittensor_wallet is superseded by bittensor.wallet"
+action = "rewrite"
+v11 = "`from bittensor.wallet import Wallet` (same on-disk format; existing wallets just work)"
+guide = "wallets"
+
+[[rule]]
+id = "TL003"
+kind = "import"
+modules = ["bittensor_cli"]
+title = "bittensor_cli (btcli v9) is superseded; btcli ships inside bittensor 11"
+action = "redesign"
+v11 = "call `btcli` from the bittensor 11 package, or use the SDK client directly"
+guide = "cli-migration"
+
+[[rule]]
+id = "TL004"
+kind = "import"
+modules = ["bittensor.core.extrinsics"]
+title = "bittensor.core.extrinsics functions are gone"
+action = "redesign"
+v11 = "an intent executed with `client.execute(intent, wallet)`, or `client.submit_call(bt.calls.Pallet.function(...), wallet)`"
+guide = "transactions"
+
+[[rule]]
+id = "TL005"
+kind = "import"
+modules = ["bittensor.utils.weight_utils"]
+title = "weight_utils is gone; v11 normalizes weights inside SetWeights"
+action = "review"
+v11 = "pass float weights (any scale) or a {uid: weight} dict to `bt.SetWeights`; `bittensor.intents.normalize` is the canonical implementation"
+guide = "weights-children-and-take"
+note = "Silent change: v11 reads return weights and bonds as 0..1 floats, not u16 integers."
+
+[[rule]]
+id = "TL006"
+kind = "import"
+modules = ["bittensor.utils.mock", "bittensor.core.subtensor_mock"]
+title = "MockSubtensor and the mock package are gone"
+action = "redesign"
+v11 = "test against a local node (docs: guides/local-development)"
+guide = "connecting"
+
+# ------------------------------------------------- removed top-level names
+
+[[rule]]
+id = "TL010"
+kind = "module-attr"
+names = ["axon", "Axon", "dendrite", "Dendrite", "Synapse", "StreamingSynapse", "SubnetsAPI", "Tensor", "TerminalInfo", "PriorityThreadPoolExecutor"]
+title = "The miner/validator networking stack (Axon, Dendrite, Synapse) is gone"
+action = "redesign"
+v11 = "your own HTTP server and client, with hotkey signing by `bt.http_auth.sign` / `bt.http_auth.verify` (btauth/1); publish the endpoint with `bt.ServeAxon`"
+guide = "axon-dendrite-and-synapse-are-gone"
+
+[[rule]]
+id = "TL011"
+kind = "module-attr"
+names = ["logging", "trace", "debug", "warning", "info"]
+title = "bt.logging is gone"
+action = "rewrite"
+v11 = "the standard `logging` module (the SDK logs under the 'bittensor' logger and adds no handlers)"
+guide = "environment-variables-and-configuration"
+
+[[rule]]
+id = "TL012"
+kind = "module-attr"
+names = ["Config", "config"]
+call_only = ["config"]
+title = "bt.config / bt.Config argparse machinery is gone"
+action = "review"
+v11 = "your own argparse; pass network, wallet name and hotkey to `bt.Subtensor(...)` and `Wallet(...)` directly"
+guide = "environment-variables-and-configuration"
+note = "In v11 `bt.config` is the CLI-config module, so `bt.config(parser)` fails. Old flags such as --wallet.name only keep working if your script defines them."
+
+[[rule]]
+id = "TL013"
+kind = "module-attr"
+names = ["AsyncSubtensor", "async_subtensor", "get_async_subtensor"]
+title = "AsyncSubtensor is gone"
+action = "rewrite"
+v11 = "`async with bt.Subtensor(network) as client:` or `client = await bt.Subtensor(network)`"
+guide = "connecting"
+
+[[rule]]
+id = "TL014"
+kind = "module-attr"
+names = ["MockSubtensor"]
+title = "MockSubtensor is gone"
+action = "redesign"
+v11 = "test against a local node (docs: guides/local-development)"
+guide = "connecting"
+
+[[rule]]
+id = "TL015"
+kind = "module-attr"
+names = ["Keypair", "Keyfile"]
+title = "bt.Keypair / bt.Keyfile are no longer top-level exports"
+action = "rewrite"
+v11 = "keypairs come from the wallet (`wallet.hotkey`); low-level types: `bittensor.sp_core.Keypair`, `bittensor.keyfiles.Keyfile`"
+guide = "wallets"
+
+[[rule]]
+id = "TL016"
+kind = "module-attr"
+names = ["metagraph", "Metagraph"]
+call_only = ["metagraph", "Metagraph"]
+title = "Metagraph objects are no longer built directly"
+action = "rewrite"
+v11 = "`mg = await client.subnets.metagraph(netuid)` (blocking: `bt.Subtensor().subnets.metagraph(netuid)`)"
+guide = "the-metagraph"
+
+[[rule]]
+id = "TL017"
+kind = "module-attr"
+names = ["BalanceTypeError", "BalanceUnitMismatchError"]
+title = "Balance error types were renamed"
+action = "rewrite"
+v11 = "`TypeError` / `bt.UnitMismatchError`"
+guide = "results-and-errors"
+
+[[rule]]
+id = "TL018"
+kind = "module-attr"
+names = ["ChainConnectionError", "ChainQueryError", "ChainTransactionError", "DelegateTakeTooHigh", "DelegateTakeTooLow", "DelegateTxRateLimitExceeded", "DuplicateChild", "HotKeyAccountNotExists", "IdentityError", "InvalidChild", "MetadataError", "NominationError", "NonAssociatedColdKey", "NotDelegateError", "NotEnoughStakeToSetChildkeys", "NotRegisteredError", "ProportionOverflow", "RegistrationError", "RegistrationNotPermittedOnRootSubnet", "StakeError", "SubnetNotExists", "TakeError", "TooManyChildren", "TransferError", "TxRateLimitExceeded", "UnstakeError", "BlacklistedException", "InternalServerError", "InvalidRequestNameError", "NotVerifiedException", "PostProcessException", "PriorityException", "RunException", "SynapseDendriteNoneException", "SynapseParsingError", "UnknownSynapseError", "SynapseException", "MaxSuccessException", "MaxAttemptsException"]
+title = "Typed SDK exceptions are gone; failures are data"
+action = "review"
+v11 = "check `result.success` and branch on `result.error.code` (`bt.ErrorCode.INSUFFICIENT_BALANCE`, `RATE_LIMITED`, `NOT_REGISTERED`, ...); `result.raise_for_failure()` to raise"
+guide = "results-and-errors"
+
+[[rule]]
+id = "TL019"
+kind = "module-attr"
+names = ["ExtrinsicResponse"]
+title = "ExtrinsicResponse became ExtrinsicResult"
+action = "rewrite"
+v11 = "`bt.ExtrinsicResult` (`.fee` instead of `.extrinsic_fee`; `.error` is a ChainError with `.code` and `.remediation`)"
+guide = "results-and-errors"
+
+[[rule]]
+id = "TL020"
+kind = "module-attr"
+names = ["SubtensorApi", "extrinsics", "pallets", "mock", "settings", "BLOCKTIME", "DEFAULTS", "DEFAULT_NETWORK", "__version_as_int__", "version_split", "strtobool", "get_explorer_url_for_network", "get_hash", "ss58_to_vec_u8", "u16_normalized_float", "u64_normalized_float", "AxonInfo", "PrometheusInfo", "NeuronInfo", "NeuronInfoLite", "StakeInfo", "DynamicInfo", "MetagraphInfo", "SubnetHyperparameters", "SubnetState", "ChainIdentity", "SubnetIdentity", "DelegateInfoLite", "IPInfo", "WeightCommitInfo", "ProxyInfo", "ProxyType"]
+title = "Top-level v10 name that bittensor 11 does not export"
+action = "review"
+v11 = "see the guide's tables; chain records are typed read results (`bt.Neuron`, `bt.SubnetInfo`, `bt.StakePosition`, ...)"
+guide = "reading-chain-state"
+
+# ---------------------------------------------------------- keyword arguments
+
+[[rule]]
+id = "TL030"
+kind = "kwarg"
+names = ["mock"]
+on = ["subtensor-ctor"]
+title = "Subtensor(mock=True) is gone"
+action = "redesign"
+v11 = "test against a local node (docs: guides/local-development)"
+guide = "connecting"
+
+[[rule]]
+id = "TL031"
+kind = "kwarg"
+names = ["config"]
+on = ["subtensor-ctor", "wallet-ctor", "metagraph-ctor"]
+title = "config= construction is gone"
+action = "rewrite"
+v11 = "pass arguments directly: `bt.Subtensor(network)`, `Wallet(name=..., hotkey=..., path=...)`"
+guide = "connecting"
+
+[[rule]]
+id = "TL032"
+kind = "kwarg"
+names = ["raise_error"]
+on = ["subtensor-method"]
+title = "raise_error=True became result.raise_for_failure()"
+action = "rewrite"
+v11 = "`result = client.execute(intent, wallet); result.raise_for_failure()`"
+guide = "transactions"
+
+[[rule]]
+id = "TL033"
+kind = "kwarg"
+names = ["safe_staking", "safe_unstaking", "rate_tolerance", "allow_partial_stake"]
+on = ["subtensor-method"]
+title = "Safe-staking flags became explicit *Limit intents"
+action = "review"
+v11 = "`bt.AddStakeLimit(..., limit_price_rao=..., allow_partial=...)` / `bt.RemoveStakeLimit(...)`; plain AddStake/RemoveStake now apply a 5% price bound by default"
+guide = "staking-and-fees"
+note = "Silent change: old any-price stake scripts fail with SlippageTooHigh unless slippage_protection=False is passed."
+
+[[rule]]
+id = "TL034"
+kind = "kwarg"
+names = ["mev_protection"]
+on = ["subtensor-method"]
+title = "mev_protection became mev_shield"
+action = "rewrite"
+v11 = "`mev_shield` (on by default for stake-trading intents)"
+guide = "transactions"
+
+# ------------------------------------------------------- silent behaviour changes
+
+[[rule]]
+id = "TL040"
+kind = "call-missing-kwarg"
+names = ["set_weights"]
+missing = "version_key"
+title = "set_weights without version_key: v11 defaults it to 0"
+action = "review"
+v11 = "`bt.SetWeights(netuid=..., weights=..., version_key=<the subnet's required key>)`"
+guide = "weights-children-and-take"
+note = "v10 sent the SDK version number by default; v11 sends 0. Pass the key explicitly if the subnet enforces one."
+
+[[rule]]
+id = "TL041"
+kind = "u16-math"
+title = "u16 weight scaling (65535 / U16_MAX)"
+action = "review"
+v11 = "pass floats to `bt.SetWeights`; v11 reads return weights and bonds normalized to 0..1"
+guide = "weights-children-and-take"
+note = "Silent change: code that divides chain weights by 65535 gets values 65535 times too small."
+
+[[rule]]
+id = "TL042"
+kind = "attr"
+names = ["tao"]
+receiver = "balance"
+title = "Balance.tao raises on alpha balances in v11"
+action = "review"
+v11 = "`.amount` for the value in its own currency; the stake-value-for-coldkey read to value alpha in TAO"
+guide = "money-and-balance"
+note = "Silent change: v10 returned a number for any balance; v11 raises on subnet (alpha) balances."
+
+[[rule]]
+id = "TL043"
+kind = "balance-method"
+names = ["from_float", "set_unit", "get_unit", "rao_unit"]
+title = "Balance method removed in v11"
+action = "rewrite"
+v11 = "`Balance.from_tao(x)` for TAO, `Balance.from_alpha(x, netuid=...)` for alpha; shorthands `bt.tao(x)`, `bt.alpha(x, netuid)`, `bt.rao(n)`"
+guide = "money-and-balance"
+
+[[rule]]
+id = "TL044"
+kind = "balance-from-tao-netuid"
+title = "Balance.from_tao(amount, netuid) no longer takes a netuid"
+action = "review"
+v11 = "`Balance.from_alpha(amount, netuid=...)` for subnet currency; `Balance.from_tao(amount)` for TAO"
+guide = "money-and-balance"
+
+[[rule]]
+id = "TL045"
+kind = "string"
+pattern = "\\bInsufficientBalance\\b"
+title = "InsufficientBalance was renamed on SubtensorModule"
+action = "review"
+v11 = "branch on `result.error.code == bt.ErrorCode.INSUFFICIENT_BALANCE` (covers InsufficientTaoBalance and InsufficientAlphaBalance)"
+guide = "results-and-errors"
+
+[[rule]]
+id = "TL046"
+kind = "manual-commit-reveal"
+names = ["commit_weights", "reveal_weights"]
+title = "Manual commit/reveal: v11 set_weights selects commit-reveal itself"
+action = "review"
+v11 = "drop manual commit/reveal scheduling and call `bt.SetWeights` (keep `bt.CommitWeights` / `bt.RevealWeights` only for salt-based commits)"
+guide = "weights-children-and-take"
+
+# ------------------------------------------------------------ requirements
+
+[[rule]]
+id = "TL050"
+kind = "pin"
+packages = ["bittensor"]
+when = "old"
+title = "bittensor pinned below 11"
+action = "rewrite"
+v11 = "`bittensor>=11,<12` once the code is migrated"
+guide = "packages-and-install"
+note = "A pin like bittensor<11 or ~=10 keeps working against v10 untouched: nothing changes until the pin moves."
+
+[[rule]]
+id = "TL051"
+kind = "pin"
+packages = ["bittensor"]
+when = "open"
+title = "bittensor requirement allows v11, but the code still uses the v10 API"
+action = "review"
+v11 = "pin `bittensor>=10,<11` until the code is migrated, then `bittensor>=11,<12`"
+guide = "packages-and-install"
+note = "An open range (no upper bound, or none at all) installs bittensor 11 on a fresh machine, and v10 code then fails at import or first call."
+
+[[rule]]
+id = "TL052"
+kind = "pin"
+packages = ["bittensor-cli", "bittensor_cli"]
+when = "any"
+title = "bittensor-cli is superseded (btcli ships inside bittensor 11)"
+action = "rewrite"
+v11 = "remove it; in live environments run `pip uninstall -y bittensor-cli bittensor-wallet` before `pip install -U bittensor`"
+guide = "upgrading-an-existing-environment"
+
+[[rule]]
+id = "TL053"
+kind = "pin"
+packages = ["bittensor-wallet", "bittensor_wallet"]
+when = "any"
+title = "bittensor-wallet is superseded (bittensor.wallet ships inside bittensor 11)"
+action = "rewrite"
+v11 = "remove it; wallets on disk are keyfile-compatible"
+guide = "packages-and-install"
+
+[[rule]]
+id = "TL054"
+kind = "pin"
+packages = ["bittensor"]
+when = "torch-extra"
+title = "bittensor[torch] extra does not exist in v11"
+action = "review"
+v11 = "plain `bittensor`; install torch yourself if your code needs it"
+guide = "packages-and-install"
+
+# ------------------------------------------------------ environment variables
+
+[[rule]]
+id = "TL060"
+kind = "env"
+pattern = "\\bBT_SUBTENSOR_NETWORK\\b"
+title = "BT_SUBTENSOR_NETWORK became BT_NETWORK"
+action = "rewrite"
+v11 = "`BT_NETWORK`"
+guide = "environment-variables-and-configuration"
+
+[[rule]]
+id = "TL061"
+kind = "env"
+pattern = "\\bBT_SUBTENSOR_CHAIN_ENDPOINT\\b"
+title = "BT_SUBTENSOR_CHAIN_ENDPOINT is gone"
+action = "rewrite"
+v11 = "pass a ws:// URL as the network; `BT_CHAIN_ENDPOINT` overrides `local`"
+guide = "environment-variables-and-configuration"
+
+[[rule]]
+id = "TL062"
+kind = "env"
+pattern = "\\bBT_WALLET_NAME\\b"
+title = "BT_WALLET_NAME became BT_WALLET"
+action = "rewrite"
+v11 = "`BT_WALLET`"
+guide = "environment-variables-and-configuration"
+
+[[rule]]
+id = "TL063"
+kind = "env"
+pattern = "\\b(BT_NO_PARSE_CLI_ARGS|BT_LOGGING_[A-Z0-9_]+|BT_AXON_[A-Z0-9_]+|BT_PRIORITY_[A-Z0-9_]+|BT_MEV_PROTECTION)\\b"
+title = "Environment variable that bittensor 11 no longer reads"
+action = "review"
+v11 = "nothing: the SDK never parses CLI args, logging is standard `logging`, and the Axon stack is gone"
+guide = "environment-variables-and-configuration"
+
+[[rule]]
+id = "TL064"
+kind = "env"
+pattern = "\\bBTCLI_CONFIG_PATH\\b|\\.bittensor/config\\.yml\\b"
+title = "btcli config moved to ~/.bittensor/btcli.json (BTCLI_CONFIG)"
+action = "rewrite"
+v11 = "`BTCLI_CONFIG` (`~/.bittensor/btcli.json`); keys renamed, e.g. `btcli config set wallet NAME`"
+guide = "global-flags"
+
+# ------------------------------------------------------------ btcli in scripts
+
+[[rule]]
+id = "TL070"
+kind = "btcli-flag"
+flags = ["--wallet.name", "--wallet-name"]
+title = "btcli wallet flag renamed"
+action = "rewrite"
+v11 = "`--wallet` / `-w`"
+guide = "global-flags"
+
+[[rule]]
+id = "TL071"
+kind = "btcli-flag"
+flags = ["--wallet.hotkey"]
+title = "btcli hotkey flag renamed"
+action = "rewrite"
+v11 = "`--wallet-hotkey` / `-H`"
+guide = "global-flags"
+
+[[rule]]
+id = "TL072"
+kind = "btcli-flag"
+flags = ["--wallet.path"]
+title = "btcli wallet path flag renamed"
+action = "rewrite"
+v11 = "`--wallet-path`"
+guide = "global-flags"
+
+[[rule]]
+id = "TL073"
+kind = "btcli-flag"
+flags = ["--subtensor.network", "--chain", "--subtensor.chain_endpoint"]
+title = "btcli network flag renamed"
+action = "rewrite"
+v11 = "`--network` / `-n` (a name or a ws:// URL)"
+guide = "global-flags"
+
+[[rule]]
+id = "TL074"
+kind = "btcli-flag"
+flags = ["--no-prompt", "--no_prompt"]
+title = "btcli --no-prompt became --yes"
+action = "rewrite"
+v11 = "`--yes` / `-y`"
+guide = "global-flags"
+
+[[rule]]
+id = "TL075"
+kind = "btcli-flag"
+flags = ["--json-output", "--json-out"]
+title = "btcli JSON flag renamed"
+action = "rewrite"
+v11 = "`--json`"
+guide = "global-flags"
+
+[[rule]]
+id = "TL076"
+kind = "btcli-flag"
+flags = ["--mev-protection", "--no-mev-protection"]
+title = "btcli MEV flag renamed"
+action = "rewrite"
+v11 = "`--mev-shield` / `--no-mev-shield`"
+guide = "global-flags"
+
+[[rule]]
+id = "TL077"
+kind = "btcli-flag"
+flags = ["--proxy"]
+title = "btcli --proxy became --proxy-for"
+action = "rewrite"
+v11 = "`--proxy-for NAME`"
+guide = "global-flags"
+
+[[rule]]
+id = "TL078"
+kind = "btcli-command"
+pattern = "\\bsudo\\s+set\\b.*--param\\b"
+title = "btcli sudo set --param became --name"
+action = "rewrite"
+v11 = "`btcli sudo set --name NAME --value V` or `btcli tx set-hyperparameter`"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL079"
+kind = "btcli-command"
+pattern = "\\b(sudo\\s+(senate|proposals|senate-vote|senate_vote)|liquidity\\s+\\w+|view\\s+dashboard|deriv\\s+\\w+)\\b"
+title = "btcli command removed in v11 (chain feature retired)"
+action = "redesign"
+v11 = "none: the senate, liquidity positions, the dashboard and derivatives are gone"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL080"
+kind = "btcli-command"
+pattern = "\\b(subnets|subnet|s)\\s+(start|check-start|check_start|set-identity|set_identity|get-identity|get_identity|set-symbol|set_symbol|mechanisms)\\b"
+title = "btcli subnet owner command moved under sudo"
+action = "rewrite"
+v11 = "`btcli sudo start` / `sudo check-start` / `sudo set-identity` / `sudo get-identity` / `sudo set-symbol` / `sudo mechanisms ...`"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL081"
+kind = "btcli-command"
+pattern = "\\bconfig\\s+(add-proxy|add_proxy|proxies|remove-proxy|remove_proxy)\\b"
+title = "btcli config proxy book moved"
+action = "rewrite"
+v11 = "`btcli proxy book add` / `list` / `remove`"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL082"
+kind = "btcli-command"
+pattern = "\\bcrowd\\s+(create|contribute|withdraw|finalize|update|refund|dissolve)\\b"
+title = "btcli crowd mutations moved to btcli tx"
+action = "rewrite"
+v11 = "`btcli tx create-crowdloan`, `tx contribute-crowdloan`, ... (`crowd` keeps list/info/contributors)"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL083"
+kind = "btcli-command"
+pattern = "\\bstake\\s+(set-claim|set_claim|process-claim|process_claim)\\b"
+title = "btcli stake claim commands moved to btcli root"
+action = "rewrite"
+v11 = "`btcli root claim` / `btcli tx claim-root-with-hotkey --hotkey ...`"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL084"
+kind = "btcli-command"
+pattern = "\\b(wallet|w)\\s+(swap-coldkey|swap_coldkey)\\s+announce\\b|\\bannounce-coldkey-swap\\b"
+title = "Announced coldkey swaps are closed"
+action = "review"
+v11 = "`btcli wallet swap-coldkey` swaps in one call (new announcements fail with Deprecated)"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL085"
+kind = "btcli-command"
+pattern = "\\broot\\s+(subscribe|show)\\b"
+title = "Spec 448 btcli root command that no longer exists"
+action = "rewrite"
+v11 = "`stake add --netuid 0 --hotkey X --amount N` (was root subscribe) / `root list X` (was root show)"
+guide = "command-mapping"
+
+[[rule]]
+id = "TL086"
+kind = "neuron-flag"
+flags = ["--wallet.name", "--wallet.hotkey", "--wallet.path", "--subtensor.network", "--subtensor.chain_endpoint", "--logging.debug", "--logging.trace", "--logging.info", "--logging.logging_dir", "--logging.record_log", "--axon.port", "--axon.ip", "--axon.external_ip", "--axon.external_port", "--axon.max_workers", "--no_prompt"]
+title = "Launch flag that the v10 SDK parsed for you (bt.config)"
+action = "review"
+v11 = "define the flag in your own argparse (or drop it); the v11 SDK reads nothing from sys.argv"
+guide = "environment-variables-and-configuration"
+note = "Operators' scripts keep passing these flags. After the upgrade they only work if the neuron defines them itself."

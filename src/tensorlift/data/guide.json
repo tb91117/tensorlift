@@ -1,0 +1,2054 @@
+{
+ "source": "RaoFoundation/subtensor@0ad057e705a06330bc28a4945ffd1c479af45f5e:docs/migration.mdx",
+ "url": "https://bittensor.com/docs/migration",
+ "sha256": "4eaddb89d1c5f904b5828faa3692428a65a4e2e6425088a8badd8e3a6cc1ec0b",
+ "rows": [
+  {
+   "section": "Packages and install",
+   "anchor": "packages-and-install",
+   "old": "SDK: `bittensor` 10.x",
+   "new": "`bittensor` 11.x",
+   "names": [
+    "bittensor"
+   ],
+   "row": 1
+  },
+  {
+   "section": "Packages and install",
+   "anchor": "packages-and-install",
+   "old": "CLI: `bittensor-cli` 9.x (separate package)",
+   "new": "included in `bittensor`",
+   "names": [
+    "bittensor"
+   ],
+   "row": 2
+  },
+  {
+   "section": "Packages and install",
+   "anchor": "packages-and-install",
+   "old": "Wallet: `bittensor_wallet` (separate package)",
+   "new": "included: `bittensor.wallet`",
+   "names": [
+    "bittensor_wallet"
+   ],
+   "row": 3
+  },
+  {
+   "section": "Packages and install",
+   "anchor": "packages-and-install",
+   "old": "Python: 3.10+",
+   "new": "3.10–3.14",
+   "names": [],
+   "row": 4
+  },
+  {
+   "section": "Connecting",
+   "anchor": "connecting",
+   "old": "`bt.Subtensor(network=\"finney\")`",
+   "new": "`bt.Subtensor()` (blocking, finney is the default)",
+   "names": [
+    "bt.Subtensor"
+   ],
+   "row": 5
+  },
+  {
+   "section": "Connecting",
+   "anchor": "connecting",
+   "old": "`bt.AsyncSubtensor(...)` + `await bt.initialize()`",
+   "new": "`async with bt.Subtensor() as client:`",
+   "names": [
+    "bt.AsyncSubtensor",
+    "await"
+   ],
+   "row": 6
+  },
+  {
+   "section": "Connecting",
+   "anchor": "connecting",
+   "old": "`get_async_subtensor(network=...)`",
+   "new": "`await bt.Subtensor(...)`",
+   "names": [
+    "get_async_subtensor"
+   ],
+   "row": 7
+  },
+  {
+   "section": "Connecting",
+   "anchor": "connecting",
+   "old": "`Subtensor(config=config)`",
+   "new": "gone — pass arguments directly",
+   "names": [
+    "Subtensor"
+   ],
+   "row": 8
+  },
+  {
+   "section": "Connecting",
+   "anchor": "connecting",
+   "old": "`Subtensor(..., mock=True)` / `MockSubtensor`",
+   "new": "gone — test against a [local node](/docs/guides/local-development)",
+   "names": [
+    "Subtensor",
+    "MockSubtensor"
+   ],
+   "row": 9
+  },
+  {
+   "section": "Connecting",
+   "anchor": "connecting",
+   "old": "`fallback_endpoints=`, `archive_endpoints=`, `retry_forever=`",
+   "new": "same names on `Subtensor`",
+   "names": [
+    "fallback_endpoints",
+    "archive_endpoints",
+    "retry_forever"
+   ],
+   "row": 10
+  },
+  {
+   "section": "Connecting",
+   "anchor": "connecting",
+   "old": "`subtensor.close()`",
+   "new": "optional — automatic on garbage collection / process exit",
+   "names": [
+    "subtensor.close"
+   ],
+   "row": 11
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_SUBTENSOR_NETWORK`",
+   "new": "`BT_NETWORK`",
+   "names": [
+    "BT_SUBTENSOR_NETWORK"
+   ],
+   "row": 12
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_SUBTENSOR_CHAIN_ENDPOINT`",
+   "new": "pass a `ws://` URL as the network; `BT_CHAIN_ENDPOINT` overrides `local`",
+   "names": [
+    "BT_SUBTENSOR_CHAIN_ENDPOINT"
+   ],
+   "row": 13
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_WALLET_NAME`",
+   "new": "`BT_WALLET`",
+   "names": [
+    "BT_WALLET_NAME"
+   ],
+   "row": 14
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_WALLET_HOTKEY`",
+   "new": "`BT_WALLET_HOTKEY` (unchanged)",
+   "names": [
+    "BT_WALLET_HOTKEY"
+   ],
+   "row": 15
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_WALLET_PATH`",
+   "new": "`BT_WALLET_PATH` (unchanged)",
+   "names": [
+    "BT_WALLET_PATH"
+   ],
+   "row": 16
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "—",
+   "new": "`BT_WALLET_PASSWORD`, `BT_WALLET_PASSWORD_FILE` (non-interactive coldkey unlock)",
+   "names": [],
+   "row": 17
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_NO_PARSE_CLI_ARGS`",
+   "new": "gone — the SDK never parses CLI args",
+   "names": [
+    "BT_NO_PARSE_CLI_ARGS"
+   ],
+   "row": 18
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_LOGGING_*`",
+   "new": "gone — standard `logging` (see below)",
+   "names": [],
+   "row": 19
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BT_AXON_*`, `BT_PRIORITY_*`, `BT_MEV_PROTECTION`",
+   "new": "gone",
+   "names": [
+    "BT_MEV_PROTECTION"
+   ],
+   "row": 20
+  },
+  {
+   "section": "Environment variables and configuration",
+   "anchor": "environment-variables-and-configuration",
+   "old": "`BTCLI_CONFIG_PATH` (`~/.bittensor/config.yml`)",
+   "new": "`BTCLI_CONFIG` (`~/.bittensor/btcli.json`)",
+   "names": [
+    "BTCLI_CONFIG_PATH"
+   ],
+   "row": 21
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_balance(address)`",
+   "new": "`await client.balances.get(address)`",
+   "names": [
+    "get_balance"
+   ],
+   "row": 22
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_balances(*addresses)`",
+   "new": "`await client.balances.get_many([...])`",
+   "names": [
+    "get_balances"
+   ],
+   "row": 23
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_existential_deposit()`",
+   "new": "`await client.balances.existential_deposit()`",
+   "names": [
+    "get_existential_deposit"
+   ],
+   "row": 24
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_stake(coldkey_ss58, hotkey_ss58, netuid)`",
+   "new": "`await client.staking.get(coldkey_ss58, hotkey_ss58, netuid)`",
+   "names": [
+    "get_stake"
+   ],
+   "row": 25
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_stake_info_for_coldkey(coldkey_ss58)`",
+   "new": "`await client.staking.stake_for_coldkey(coldkey_ss58=...)` → `list[StakePosition]`",
+   "names": [
+    "get_stake_info_for_coldkey"
+   ],
+   "row": 26
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_stake_info_for_coldkeys([...])`",
+   "new": "`client.staking.stake_for_coldkeys(coldkey_ss58s=[...])`",
+   "names": [
+    "get_stake_info_for_coldkeys"
+   ],
+   "row": 27
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_stake_for_coldkey_and_hotkey(...)`",
+   "new": "`client.staking.stake(...)` per netuid, or filter `stake_for_coldkey`",
+   "names": [
+    "get_stake_for_coldkey_and_hotkey"
+   ],
+   "row": 28
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_staking_hotkeys(coldkey_ss58)`",
+   "new": "`client.staking.staking_hotkeys(coldkey_ss58=...)`",
+   "names": [
+    "get_staking_hotkeys"
+   ],
+   "row": 29
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_auto_stakes(coldkey_ss58)`",
+   "new": "`client.staking.auto_stake_all(coldkey_ss58=...)`",
+   "names": [
+    "get_auto_stakes"
+   ],
+   "row": 30
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "valuing stake in TAO (manual sum)",
+   "new": "`client.staking.stake_value_for_coldkey(coldkey_ss58=...)` — never sum alpha yourself ([Money](/docs/concepts/money))",
+   "names": [],
+   "row": 31
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`sim_swap(...)`, `get_stake_add_fee(...)`",
+   "new": "`client.prices.quote_stake(netuid=..., amount_tao=...)`",
+   "names": [
+    "sim_swap",
+    "get_stake_add_fee"
+   ],
+   "row": 32
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_unstake_fee(...)`, `get_stake_movement_fee(...)`",
+   "new": "`client.prices.quote_unstake(netuid=..., amount_alpha=...)`",
+   "names": [
+    "get_unstake_fee",
+    "get_stake_movement_fee"
+   ],
+   "row": 33
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_transfer_fee(...)`, `get_extrinsic_fee(...)`",
+   "new": "`(await client.plan(intent, wallet)).fee`",
+   "names": [
+    "get_transfer_fee",
+    "get_extrinsic_fee"
+   ],
+   "row": 34
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_stake_lock` / `get_coldkey_lock`",
+   "new": "`client.locks.coldkey_lock(coldkey_ss58=..., netuid=...)`",
+   "names": [
+    "get_stake_lock",
+    "get_coldkey_lock"
+   ],
+   "row": 35
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_stake_locks(...)`",
+   "new": "`client.locks.locks_for_coldkey(coldkey_ss58=...)`",
+   "names": [
+    "get_stake_locks"
+   ],
+   "row": 36
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_hotkey_conviction(hotkey_ss58, netuid)`",
+   "new": "`client.locks.hotkey_conviction(...)`",
+   "names": [
+    "get_hotkey_conviction"
+   ],
+   "row": 37
+  },
+  {
+   "section": "Balances and stake",
+   "anchor": "balances-and-stake",
+   "old": "`get_most_convicted_hotkey_on_subnet(netuid)`",
+   "new": "`client.locks.most_convicted_hotkey(netuid=...)`",
+   "names": [
+    "get_most_convicted_hotkey_on_subnet"
+   ],
+   "row": 38
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`all_subnets()` / `get_all_subnets_info()`",
+   "new": "`await client.subnets.all()` → `list[SubnetInfo]`",
+   "names": [
+    "all_subnets",
+    "get_all_subnets_info"
+   ],
+   "row": 39
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`subnet(netuid)` / `get_subnet_info(netuid)`",
+   "new": "`await client.subnets.info(netuid)`",
+   "names": [
+    "subnet",
+    "get_subnet_info"
+   ],
+   "row": 40
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`get_all_subnets_netuid()` / `get_total_subnets()`",
+   "new": "derive from `client.subnets.all()`",
+   "names": [
+    "get_all_subnets_netuid",
+    "get_total_subnets"
+   ],
+   "row": 41
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`subnet_exists(netuid)`",
+   "new": "`client.subnets.subnet(netuid=...)` and check",
+   "names": [
+    "subnet_exists"
+   ],
+   "row": 42
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`get_subnet_burn_cost()`",
+   "new": "`client.subnets.subnet_registration_cost()`",
+   "names": [
+    "get_subnet_burn_cost"
+   ],
+   "row": 43
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`recycle(netuid)` (registration price)",
+   "new": "`await client.subnets.burn(netuid)`",
+   "names": [
+    "recycle"
+   ],
+   "row": 44
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`get_subnet_price(netuid)` / `get_subnet_prices()`",
+   "new": "`client.prices.alpha_price(netuid=...)` / `client.prices.alpha_prices()`",
+   "names": [
+    "get_subnet_price",
+    "get_subnet_prices"
+   ],
+   "row": 45
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`get_subnet_hyperparameters(netuid)`",
+   "new": "`client.subnets.subnet_hyperparameters(netuid=...)`",
+   "names": [
+    "get_subnet_hyperparameters"
+   ],
+   "row": 46
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`difficulty` / `immunity_period` / `min_allowed_weights` / `max_weight_limit` / `weights_rate_limit`",
+   "new": "same names on `client.hyperparameters`: `client.hyperparameters.immunity_period(netuid=...)` etc.",
+   "names": [
+    "difficulty",
+    "immunity_period",
+    "min_allowed_weights",
+    "max_weight_limit",
+    "weights_rate_limit"
+   ],
+   "row": 47
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`commit_reveal_enabled(netuid)`",
+   "new": "`client.subnets.commit_reveal_enabled(netuid)`",
+   "names": [
+    "commit_reveal_enabled"
+   ],
+   "row": 48
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`get_subnet_reveal_period_epochs(netuid)`",
+   "new": "`client.hyperparameters.reveal_period(netuid=...)`",
+   "names": [
+    "get_subnet_reveal_period_epochs"
+   ],
+   "row": 49
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`tempo(netuid)` / `subnetwork_n(netuid)`",
+   "new": "fields on `client.subnets.info(netuid)` / the metagraph",
+   "names": [
+    "tempo",
+    "subnetwork_n"
+   ],
+   "row": 50
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`blocks_since_last_step` / `blocks_until_next_epoch` / `get_next_epoch_start_block`",
+   "new": "same names on `client.epochs` (`client.epochs.blocks_until_next_epoch(netuid=...)`)",
+   "names": [
+    "blocks_since_last_step",
+    "blocks_until_next_epoch",
+    "get_next_epoch_start_block"
+   ],
+   "row": 51
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`blocks_since_last_update(netuid, uid)`",
+   "new": "`client.epochs.blocks_since_last_update(netuid=..., uid=...)`",
+   "names": [
+    "blocks_since_last_update"
+   ],
+   "row": 52
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`is_subnet_active(netuid)`",
+   "new": "`client.epochs.epoch_status(netuid=...)` / `client.subnets.subnet_start_schedule(netuid=...)`",
+   "names": [
+    "is_subnet_active"
+   ],
+   "row": 53
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`get_mechanism_count` / `get_mechanism_emission_split`",
+   "new": "`client.subnets.mechanism_count(...)` / `client.subnets.mechanism_emission_split(...)`",
+   "names": [
+    "get_mechanism_count",
+    "get_mechanism_emission_split"
+   ],
+   "row": 54
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`weights(netuid, mechid)`",
+   "new": "`client.weights.weights(netuid=..., mechid=0)` — now `dict[uid, dict[uid, float]]` normalized 0..1, **not** u16 tuples",
+   "names": [
+    "weights"
+   ],
+   "row": 55
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`bonds(netuid, mechid)`",
+   "new": "`client.weights.bonds(netuid=..., mechid=0)` — same shape change",
+   "names": [
+    "bonds"
+   ],
+   "row": 56
+  },
+  {
+   "section": "Subnets and hyperparameters",
+   "anchor": "subnets-and-hyperparameters",
+   "old": "`get_timelocked_weight_commits(...)`",
+   "new": "`client.weights.timelocked_weight_commits(netuid=..., mechid=0)`",
+   "names": [
+    "get_timelocked_weight_commits"
+   ],
+   "row": 57
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`neurons(netuid)` / `neurons_lite(netuid)`",
+   "new": "`await client.neurons.all(netuid, lite=...)`",
+   "names": [
+    "neurons",
+    "neurons_lite"
+   ],
+   "row": 58
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`neuron_for_uid(uid, netuid)`",
+   "new": "`(await client.subnets.metagraph(netuid)).neuron(uid)`",
+   "names": [
+    "neuron_for_uid"
+   ],
+   "row": 59
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_uid_for_hotkey_on_subnet(hotkey_ss58, netuid)`",
+   "new": "`client.neurons.uid(hotkey_ss58=..., netuid=...)`",
+   "names": [
+    "get_uid_for_hotkey_on_subnet"
+   ],
+   "row": 60
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`is_hotkey_registered` / `..._on_subnet` / `..._any`",
+   "new": "`client.neurons.uid(...)` / `client.neurons.netuids_for_hotkey(...)`",
+   "names": [
+    "is_hotkey_registered",
+    "is_hotkey_registered_on_subnet",
+    "is_hotkey_registered_any"
+   ],
+   "row": 61
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_netuids_for_hotkey(hotkey_ss58)`",
+   "new": "`client.neurons.netuids_for_hotkey(hotkey_ss58=...)`",
+   "names": [
+    "get_netuids_for_hotkey"
+   ],
+   "row": 62
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_hotkey_owner(hotkey_ss58)` / `does_hotkey_exist`",
+   "new": "`client.neurons.hotkey_owner(hotkey_ss58=...)`",
+   "names": [
+    "get_hotkey_owner",
+    "does_hotkey_exist"
+   ],
+   "row": 63
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_owned_hotkeys(coldkey_ss58)`",
+   "new": "`client.neurons.owned_hotkeys(coldkey_ss58=...)`",
+   "names": [
+    "get_owned_hotkeys"
+   ],
+   "row": 64
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_delegates()` / `get_delegate_by_hotkey` / `is_hotkey_delegate` / `get_delegate_take` / `get_delegated`",
+   "new": "same names on `client.delegation`: `delegates`, `delegate`, `is_delegate`, `delegate_take`, `delegated`",
+   "names": [
+    "get_delegates",
+    "get_delegate_by_hotkey",
+    "is_hotkey_delegate",
+    "get_delegate_take",
+    "get_delegated"
+   ],
+   "row": 65
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_delegate_identities()`",
+   "new": "`client.identity.hotkey_identities(hotkey_ss58s=[...])`",
+   "names": [
+    "get_delegate_identities"
+   ],
+   "row": 66
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_children` / `get_children_pending` / `get_parents`",
+   "new": "`client.delegation.children` / `pending_children` / `parents`",
+   "names": [
+    "get_children",
+    "get_children_pending",
+    "get_parents"
+   ],
+   "row": 67
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`query_identity(coldkey_ss58)`",
+   "new": "`client.identity.identity(coldkey_ss58=...)`",
+   "names": [
+    "query_identity"
+   ],
+   "row": 68
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_commitment` / `get_commitment_metadata`",
+   "new": "`client.identity.commitment(netuid=..., hotkey_ss58=...)`",
+   "names": [
+    "get_commitment",
+    "get_commitment_metadata"
+   ],
+   "row": 69
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_all_commitments(netuid)`",
+   "new": "`await client.subnets.commitments(netuid)`",
+   "names": [
+    "get_all_commitments"
+   ],
+   "row": 70
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_revealed_commitment*`",
+   "new": "`client.identity.revealed_commitment(netuid=..., hotkey_ss58=...)`",
+   "names": [
+    "get_revealed_commitment",
+    "get_revealed_commitment_by_hotkey"
+   ],
+   "row": 71
+  },
+  {
+   "section": "Neurons, registration, delegates",
+   "anchor": "neurons-registration-delegates",
+   "old": "`get_neuron_certificate(...)`",
+   "new": "no named read — generic storage query",
+   "names": [
+    "get_neuron_certificate"
+   ],
+   "row": 72
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`subtensor.block` / `get_current_block()`",
+   "new": "`sub.block` (blocking) / `await client.block()`",
+   "names": [
+    "subtensor.block",
+    "get_current_block"
+   ],
+   "row": 73
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_block_info(block)` / `get_block_hash`",
+   "new": "`await client.block_info(block)`",
+   "names": [
+    "get_block_info",
+    "get_block_hash"
+   ],
+   "row": 74
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_timestamp(block)`",
+   "new": "`await client.timestamp(block)`",
+   "names": [
+    "get_timestamp"
+   ],
+   "row": 75
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`wait_for_block(block)`",
+   "new": "`await client.wait_for_block(block)` (plus `wait_for_timestamp`, `wait_for_epoch`)",
+   "names": [
+    "wait_for_block"
+   ],
+   "row": 76
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`tx_rate_limit()` / `is_fast_blocks()`",
+   "new": "`client.chain.tx_rate_limit()` / `client.is_fast_blocks()`",
+   "names": [
+    "tx_rate_limit",
+    "is_fast_blocks"
+   ],
+   "row": 77
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`last_drand_round()`",
+   "new": "`bt.timelock.current_round()`",
+   "names": [
+    "last_drand_round"
+   ],
+   "row": 78
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_proxies_for_real_account(ss58)`",
+   "new": "`client.balances.proxies(coldkey_ss58=...)`",
+   "names": [
+    "get_proxies_for_real_account"
+   ],
+   "row": 79
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_coldkey_swap_announcement(ss58)`",
+   "new": "`client.balances.coldkey_swap_announcement(coldkey_ss58=...)`",
+   "names": [
+    "get_coldkey_swap_announcement"
+   ],
+   "row": 80
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_crowdloans()` / `get_crowdloan_by_id` / `get_crowdloan_contributions`",
+   "new": "`client.leasing.crowdloans()` / `crowdloan(...)` / `crowdloan_contributors(...)`",
+   "names": [
+    "get_crowdloans",
+    "get_crowdloan_by_id",
+    "get_crowdloan_contributions"
+   ],
+   "row": 81
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_mev_shield_next_key()`",
+   "new": "`client.chain.mev_shield_next_key()`",
+   "names": [
+    "get_mev_shield_next_key"
+   ],
+   "row": 82
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_root_claim_type(ss58)`",
+   "new": "removed (retired on chain in v441; claims are always TAO to root stake)",
+   "names": [
+    "get_root_claim_type"
+   ],
+   "row": 83
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "other `get_root_claim*` reads",
+   "new": "`client.staking.root_basket_owed(coldkey_ss58=...)` and the other [basket reads](/docs/guides/root-reborn)",
+   "names": [
+    "get_root_claim_type",
+    "get_root_claimable_all_rates",
+    "get_root_claimable_rate",
+    "get_root_claimable_stake",
+    "get_root_claimed"
+   ],
+   "row": 84
+  },
+  {
+   "section": "Chain, blocks, and the rest",
+   "anchor": "chain-blocks-and-the-rest",
+   "old": "`get_liquidity_list(...)`",
+   "new": "removed (feature retired on chain)",
+   "names": [
+    "get_liquidity_list"
+   ],
+   "row": 85
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`mg.S` (stake array)",
+   "new": "`[n.total_stake for n in mg]`",
+   "names": [
+    "mg.S"
+   ],
+   "row": 86
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`mg.I`, `mg.D`, `mg.C`, ... arrays",
+   "new": "per-neuron fields (`n.incentive`, `n.dividends`, ...)",
+   "names": [
+    "mg.I",
+    "mg.D",
+    "mg.C"
+   ],
+   "row": 87
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`mg.W` (weight matrix)",
+   "new": "`await client.weights.weights(netuid=...)`",
+   "names": [
+    "mg.W"
+   ],
+   "row": 88
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`mg.B` (bond matrix)",
+   "new": "`await client.weights.bonds(netuid=...)`",
+   "names": [
+    "mg.B"
+   ],
+   "row": 89
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`mg.axons` (`AxonInfo` list)",
+   "new": "`n.axon` (`\"ip:port\"` string or `None`)",
+   "names": [
+    "mg.axons",
+    "AxonInfo"
+   ],
+   "row": 90
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`mg.sync(block=...)`",
+   "new": "refetch: `client.subnets.metagraph(netuid, block=...)`",
+   "names": [
+    "mg.sync"
+   ],
+   "row": 91
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`mg.save()` / `mg.load()`",
+   "new": "gone — persist `mg.raw` yourself if needed",
+   "names": [
+    "mg.save",
+    "mg.load"
+   ],
+   "row": 92
+  },
+  {
+   "section": "The metagraph",
+   "anchor": "the-metagraph",
+   "old": "`bt.Metagraph(netuid, network=...)`",
+   "new": "always fetched through a client",
+   "names": [
+    "bt.Metagraph"
+   ],
+   "row": 93
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`transfer(wallet, destination_ss58, amount)`",
+   "new": "`bt.Transfer(dest_ss58=..., amount_tao=...)`",
+   "names": [
+    "transfer"
+   ],
+   "row": 94
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`transfer(..., transfer_all=True)`",
+   "new": "`bt.TransferAll(dest_ss58=...)`",
+   "names": [
+    "transfer"
+   ],
+   "row": 95
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`add_stake(wallet, netuid, hotkey_ss58, amount)`",
+   "new": "`bt.AddStake(hotkey_ss58=..., netuid=..., amount_tao=...)`",
+   "names": [
+    "add_stake"
+   ],
+   "row": 96
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`add_stake(..., safe_staking=True, rate_tolerance=...)`",
+   "new": "`bt.AddStakeLimit(..., limit_price_rao=..., allow_partial=...)`",
+   "names": [
+    "add_stake"
+   ],
+   "row": 97
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`unstake(wallet, netuid, hotkey_ss58, amount)`",
+   "new": "`bt.RemoveStake(hotkey_ss58=..., netuid=..., amount_alpha=...)` (accepts `\"all\"`)",
+   "names": [
+    "unstake"
+   ],
+   "row": 98
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`unstake(..., safe_unstaking=True)`",
+   "new": "`bt.RemoveStakeLimit(...)`",
+   "names": [
+    "unstake"
+   ],
+   "row": 99
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`unstake_all(wallet, netuid, hotkey_ss58)`",
+   "new": "`bt.UnstakeAll(hotkey_ss58=...)` / `bt.UnstakeAllAlpha(...)`",
+   "names": [
+    "unstake_all"
+   ],
+   "row": 100
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`add_stake_multiple` / `unstake_multiple`",
+   "new": "`bt.Batch(intents=[...])`",
+   "names": [
+    "add_stake_multiple",
+    "unstake_multiple"
+   ],
+   "row": 101
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`move_stake(...)`",
+   "new": "`bt.MoveStake(origin_hotkey_ss58, origin_netuid, dest_hotkey_ss58, dest_netuid, amount_alpha)`",
+   "names": [
+    "move_stake"
+   ],
+   "row": 102
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`swap_stake(...)`",
+   "new": "`bt.SwapStake(hotkey_ss58, origin_netuid, dest_netuid, amount_alpha)`",
+   "names": [
+    "swap_stake"
+   ],
+   "row": 103
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`transfer_stake(...)`",
+   "new": "`bt.TransferStake(dest_coldkey_ss58, hotkey_ss58, origin_netuid, dest_netuid, amount_alpha)`",
+   "names": [
+    "transfer_stake"
+   ],
+   "row": 104
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`set_auto_stake(...)`",
+   "new": "`bt.SetAutoStake(netuid=..., hotkey_ss58=...)`",
+   "names": [
+    "set_auto_stake"
+   ],
+   "row": 105
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`lock_stake` / `move_lock` / `set_perpetual_lock`",
+   "new": "`bt.LockStake` / `bt.MoveLock` / `bt.SetPerpetualLock`",
+   "names": [
+    "lock_stake",
+    "move_lock",
+    "set_perpetual_lock"
+   ],
+   "row": 106
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`burned_register(wallet, netuid)` / `register(...)`",
+   "new": "`bt.BurnedRegister(netuid=..., hotkey_ss58=None)`",
+   "names": [
+    "burned_register",
+    "register"
+   ],
+   "row": 107
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`register_subnet(wallet)`",
+   "new": "`bt.RegisterSubnet()`",
+   "names": [
+    "register_subnet"
+   ],
+   "row": 108
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`root_register(wallet)`",
+   "new": "`bt.RootRegister()`",
+   "names": [
+    "root_register"
+   ],
+   "row": 109
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`start_call(wallet, netuid)`",
+   "new": "`bt.StartCall(netuid=...)`",
+   "names": [
+    "start_call"
+   ],
+   "row": 110
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`serve_axon(netuid, axon: Axon)`",
+   "new": "`bt.ServeAxon(netuid=..., ip=..., port=...)` — no `Axon` object; TLS via `bt.ServeAxonTls`",
+   "names": [
+    "serve_axon"
+   ],
+   "row": 111
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`set_weights(wallet, netuid, uids, weights, mechid)`",
+   "new": "`bt.SetWeights(netuid=..., weights={uid: w} or uids=[...], weights=[...], mechid=0)`",
+   "names": [
+    "set_weights"
+   ],
+   "row": 112
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`commit_weights` / `reveal_weights`",
+   "new": "`bt.CommitWeights` / `bt.RevealWeights` (reveal only for legacy salt commits)",
+   "names": [
+    "commit_weights",
+    "reveal_weights"
+   ],
+   "row": 113
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`set_delegate_take(wallet, hotkey_ss58, take)`",
+   "new": "`bt.SetTake(take=...)` — **unit change, see below**",
+   "names": [
+    "set_delegate_take"
+   ],
+   "row": 114
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`set_children(wallet, netuid, hotkey_ss58, children)`",
+   "new": "`bt.SetChildren(netuid=..., children=[...])` — **unit change, see below**",
+   "names": [
+    "set_children"
+   ],
+   "row": 115
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`set_subnet_identity(...)`",
+   "new": "`bt.SetSubnetIdentity(netuid=..., subnet_name=..., ...)` (flattened fields)",
+   "names": [
+    "set_subnet_identity"
+   ],
+   "row": 116
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "identity via extrinsics",
+   "new": "`bt.SetIdentity(name=..., url=..., ...)`",
+   "names": [],
+   "row": 117
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`claim_root(wallet, netuids)`",
+   "new": "`bt.ClaimRoot(subnets=...)` still decodes (subnets ignored; coldkey-wide). Prefer `bt.ClaimRootWithHotkey(hotkey_ss58=...)` ([baskets](/docs/guides/root-reborn))",
+   "names": [
+    "claim_root"
+   ],
+   "row": 118
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`set_root_claim_type(wallet, type)`",
+   "new": "removed (retired on chain in v441; claims are always TAO to root stake)",
+   "names": [
+    "set_root_claim_type"
+   ],
+   "row": 119
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`add_proxy` / `remove_proxy` / `remove_proxies` / `create_pure_proxy` / `kill_pure_proxy`",
+   "new": "same-name intents (`bt.AddProxy(delegate_ss58=..., proxy_type=..., delay=...)`, ...)",
+   "names": [
+    "add_proxy",
+    "remove_proxy",
+    "remove_proxies",
+    "create_pure_proxy",
+    "kill_pure_proxy"
+   ],
+   "row": 120
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`proxy(wallet, real_ss58, type, call)`",
+   "new": "`client.execute(intent, wallet, proxy_for=real_ss58)`",
+   "names": [
+    "proxy"
+   ],
+   "row": 121
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`announce_coldkey_swap`",
+   "new": "`bt.SwapColdkey(new_coldkey_ss58=...)` (swaps immediately; new announcements are closed and fail with `Deprecated`)",
+   "names": [
+    "announce_coldkey_swap"
+   ],
+   "row": 122
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`swap_coldkey_announced` / `dispute_coldkey_swap` / `clear_coldkey_swap_announcement`",
+   "new": "same-name intents, for swaps announced before announcements closed",
+   "names": [
+    "swap_coldkey_announced",
+    "dispute_coldkey_swap",
+    "clear_coldkey_swap_announcement"
+   ],
+   "row": 123
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "crowdloan methods",
+   "new": "same-name intents (`bt.CreateCrowdloan`, `bt.ContributeCrowdloan`, ...)",
+   "names": [],
+   "row": 124
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`set_commitment(wallet, netuid, data)`",
+   "new": "no intent — raw call: `client.submit_call(bt.calls.Commitments.set_commitment(...), wallet)`",
+   "names": [
+    "set_commitment"
+   ],
+   "row": 125
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "hyperparameters (was CLI-only `sudo set`)",
+   "new": "`bt.SetHyperparameter(netuid=..., name=..., value=...)` (includes `collateral_lock_share` / `collateral_drain_ratio`)",
+   "names": [
+    "sudo"
+   ],
+   "row": 126
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "*(new)* miner collateral top-up / floor",
+   "new": "`bt.AddCollateral(netuid=..., amount_alpha=...)` / `bt.SetMinCollateral(netuid=..., min_alpha=...)`; reads via `client.collateral.*`",
+   "names": [],
+   "row": 127
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`add_liquidity` / `modify_liquidity` / `remove_liquidity`",
+   "new": "removed (feature retired on chain)",
+   "names": [
+    "add_liquidity",
+    "modify_liquidity",
+    "remove_liquidity"
+   ],
+   "row": 128
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`mev_submit_encrypted(wallet, call)`",
+   "new": "`client.submit_shielded(intent, wallet)`, or the default shielding on stake intents",
+   "names": [
+    "mev_submit_encrypted"
+   ],
+   "row": 129
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`compose_call(...)` + `sign_and_send_extrinsic(...)`",
+   "new": "`client.submit_call(bt.calls.Pallet.function(...), wallet, signer=\"coldkey\"/\"hotkey\")`",
+   "names": [
+    "compose_call",
+    "sign_and_send_extrinsic"
+   ],
+   "row": 130
+  },
+  {
+   "section": "Transactions",
+   "anchor": "transactions",
+   "old": "`bittensor.core.extrinsics.*` functions",
+   "new": "gone — intents or `submit_call`",
+   "names": [
+    "bittensor.core.extrinsics"
+   ],
+   "row": 131
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "hotkey signing + verification (`dendrite.preprocess_synapse_for_request`, `axon.default_verify`)",
+   "new": "`bt.http_auth.sign` / `bt.http_auth.verify` — [Signed requests](/docs/guides/signed-requests)",
+   "names": [
+    "dendrite.preprocess_synapse_for_request",
+    "axon.default_verify"
+   ],
+   "row": 132
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "`Axon` (FastAPI server, lifecycle, middleware)",
+   "new": "your own server; FastAPI recipe in the guide",
+   "names": [
+    "Axon"
+   ],
+   "row": 133
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "`Dendrite` (aiohttp client, fan-out)",
+   "new": "your own client; httpx recipe in the guide",
+   "names": [
+    "Dendrite"
+   ],
+   "row": 134
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "`Synapse` subclasses (shared request schema)",
+   "new": "your own request/response models — signing covers raw bytes, so any schema works",
+   "names": [
+    "Synapse"
+   ],
+   "row": 135
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "`blacklist_fn`",
+   "new": "metagraph caller policy (registered / validator permit / min stake) — snippet in the guide",
+   "names": [
+    "blacklist_fn"
+   ],
+   "row": 136
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "`priority_fn`, threadpool",
+   "new": "your framework's rate limiting, keyed by the verified caller hotkey",
+   "names": [
+    "priority_fn"
+   ],
+   "row": 137
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "`StreamingSynapse`",
+   "new": "SSE / websockets in your framework",
+   "names": [
+    "StreamingSynapse"
+   ],
+   "row": 138
+  },
+  {
+   "section": "Axon, Dendrite, and Synapse are gone",
+   "anchor": "axon-dendrite-and-synapse-are-gone",
+   "old": "`Tensor`",
+   "new": "serialize with your ML library's own tools",
+   "names": [
+    "Tensor"
+   ],
+   "row": 139
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "`ExtrinsicResponse.success` / `.message`",
+   "new": "`ExtrinsicResult.success` / `.message`",
+   "names": [
+    "ExtrinsicResponse.success"
+   ],
+   "row": 140
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "`.extrinsic_fee`",
+   "new": "`.fee`",
+   "names": [],
+   "row": 141
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "`.extrinsic_receipt`",
+   "new": "`.block_hash`, `.extrinsic_id`, `.events`, `.explorer_url`",
+   "names": [],
+   "row": 142
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "`.data` (uid, reveal_round, ...)",
+   "new": "`.data` (same idea)",
+   "names": [],
+   "row": 143
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "`.error` (a Python exception)",
+   "new": "`.error` — `ChainError` with `.name`, `.code` (`bt.ErrorCode`), `.remediation`, plus `.description` / `.docs_url` when the name is classified",
+   "names": [],
+   "row": 144
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "`raise_error=True` kwarg",
+   "new": "`result.raise_for_failure()`",
+   "names": [
+    "raise_error"
+   ],
+   "row": 145
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "typed exceptions (`StakeError`, `NotRegisteredError`, `TxRateLimitExceeded`, ...)",
+   "new": "branch on `result.error.code`: `ErrorCode.INSUFFICIENT_BALANCE`, `RATE_LIMITED`, `NOT_REGISTERED`, `SUBNET_NOT_EXISTS`, ... ([Errors](/docs/errors))",
+   "names": [
+    "StakeError",
+    "NotRegisteredError",
+    "TxRateLimitExceeded"
+   ],
+   "row": 146
+  },
+  {
+   "section": "Results and errors",
+   "anchor": "results-and-errors",
+   "old": "`BalanceTypeError` / `BalanceUnitMismatchError`",
+   "new": "`TypeError` / `bt.UnitMismatchError`",
+   "names": [
+    "BalanceTypeError",
+    "BalanceUnitMismatchError"
+   ],
+   "row": 147
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--wallet.name` / `--wallet-name` / `--name`",
+   "new": "`--wallet` / `-w`",
+   "names": [],
+   "row": 148
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--wallet.hotkey` / `--hotkey` / `-H`",
+   "new": "`--wallet-hotkey` / `-H`",
+   "names": [],
+   "row": 149
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--wallet.path` / `-p`",
+   "new": "`--wallet-path`",
+   "names": [],
+   "row": 150
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--network` / `--subtensor.network` / `--chain` / `--subtensor.chain_endpoint`",
+   "new": "`--network` / `-n` (name or `ws://` URL)",
+   "names": [],
+   "row": 151
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--no-prompt` / `-y` / `--yes`",
+   "new": "`--yes` / `-y`",
+   "names": [],
+   "row": 152
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--json-output` / `--json-out`",
+   "new": "`--json`",
+   "names": [],
+   "row": 153
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--quiet`",
+   "new": "`--quiet` / `-q`",
+   "names": [],
+   "row": 154
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--verbose`",
+   "new": "`-v` / `-vv` / `-vvv`",
+   "names": [],
+   "row": 155
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--mev-protection` / `--no-mev-protection`",
+   "new": "`--mev-shield` / `--no-mev-shield`",
+   "names": [],
+   "row": 156
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "`--proxy NAME`",
+   "new": "`--proxy-for NAME`",
+   "names": [],
+   "row": 157
+  },
+  {
+   "section": "Global flags",
+   "anchor": "global-flags",
+   "old": "—",
+   "new": "`--dry-run` (preview any `tx` command)",
+   "names": [],
+   "row": 158
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet list` / `create` / `new-coldkey` / `new-hotkey` / `regen-*`",
+   "new": "same names under `wallet`",
+   "names": [
+    "wallet",
+    "create",
+    "new",
+    "regen"
+   ],
+   "row": 159
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet balance [--all]`",
+   "new": "`wallet balance [--all]` or `btcli query balance --coldkey NAME --json`",
+   "names": [
+    "wallet"
+   ],
+   "row": 160
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet transfer --dest --amount`",
+   "new": "`wallet transfer --dest --amount` or `btcli tx transfer --dest --amount-tao`",
+   "names": [
+    "wallet"
+   ],
+   "row": 161
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet overview`",
+   "new": "`wallet overview` (stake portfolio), `wallet registrations` (every hotkey UID, including zero stake), and `btcli overview` (those UIDs with stake, emission, incentive, dividends, across every wallet)",
+   "names": [
+    "wallet"
+   ],
+   "row": 162
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet inspect` / `sign` / `verify` / `encrypt` / `decrypt`",
+   "new": "same names",
+   "names": [
+    "wallet",
+    "sign",
+    "verify",
+    "encrypt",
+    "decrypt"
+   ],
+   "row": 163
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet swap-hotkey DEST`",
+   "new": "`wallet swap-hotkey --new-hotkey ...` / `tx swap-hotkey`",
+   "names": [
+    "wallet"
+   ],
+   "row": 164
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet swap-coldkey announce/execute/...`",
+   "new": "`wallet swap-coldkey` / `tx swap-coldkey` swaps in one call; `wallet announce-coldkey-swap` is removed. For a swap announced earlier: `wallet swap-check`, `tx swap-coldkey-announced`, `tx dispute-coldkey-swap`, `tx clear-coldkey-swap-announcement`",
+   "names": [
+    "wallet"
+   ],
+   "row": 165
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet set-identity` / `get-identity` / `associate-hotkey`",
+   "new": "same names",
+   "names": [
+    "wallet",
+    "get",
+    "associate"
+   ],
+   "row": 166
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`wallet history`",
+   "new": "`wallet history` (works again, mainnet indexer)",
+   "names": [
+    "wallet"
+   ],
+   "row": 167
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake add --amount`",
+   "new": "`stake add` / `tx add-stake --amount-tao`",
+   "names": [
+    "stake"
+   ],
+   "row": 168
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake remove --amount`",
+   "new": "`stake remove` / `tx remove-stake --amount-alpha` (accepts `all`)",
+   "names": [
+    "stake"
+   ],
+   "row": 169
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake remove --all`",
+   "new": "`stake remove --all --all-positions -w NAME` / `stake remove --all --all-wallets` (`--exclude`, `--include-small`) or `tx unstake-all` / `tx unstake-all-alpha`",
+   "names": [
+    "stake"
+   ],
+   "row": 170
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake remove --all --all-hotkeys`",
+   "new": "`stake unstake-all --all-hotkeys`",
+   "names": [
+    "stake"
+   ],
+   "row": 171
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake list` / `move` / `transfer` / `swap`",
+   "new": "same names (single hotkey per call; multi-hotkey selectors remain unavailable for these operations)",
+   "names": [
+    "stake",
+    "move",
+    "transfer",
+    "swap"
+   ],
+   "row": 172
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake auto` / `set-auto`",
+   "new": "same names",
+   "names": [
+    "stake",
+    "set"
+   ],
+   "row": 173
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake set-claim` / `process-claim`",
+   "new": "`btcli root claim` / `btcli tx claim-root-with-hotkey --hotkey ...` (per-validator; `claim_root(subnets)` kept for old clients — see [Root Reborn](/docs/guides/root-reborn))",
+   "names": [
+    "stake",
+    "process"
+   ],
+   "row": 174
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`stake child get/set/revoke/take`",
+   "new": "same names (`child set` takes `--children` as JSON pairs)",
+   "names": [
+    "stake"
+   ],
+   "row": 175
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`sudo set --param NAME --value V`",
+   "new": "`sudo set --name NAME --value V` / `tx set-hyperparameter`",
+   "names": [
+    "sudo"
+   ],
+   "row": 176
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`sudo get` / `subnets hyperparameters`",
+   "new": "`sudo get` / `subnets hyperparameters NETUID` / `query subnet-hyperparameters`",
+   "names": [
+    "sudo",
+    "subnets"
+   ],
+   "row": 177
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`sudo set-take` / `get-take`",
+   "new": "same names (`--take` still a float on the CLI)",
+   "names": [
+    "sudo",
+    "get"
+   ],
+   "row": 178
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`sudo trim` / `stake-burn`",
+   "new": "same names",
+   "names": [
+    "sudo",
+    "stake"
+   ],
+   "row": 179
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`sudo senate` / `proposals` / `senate-vote`",
+   "new": "**removed** — the senate is gone from the runtime ([Governance](/docs/guides/governance))",
+   "names": [
+    "sudo",
+    "proposals",
+    "senate"
+   ],
+   "row": 180
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`subnets list` / `show` / `create` / `register` / `burn-cost` / `price`",
+   "new": "same names (`show`/`burn-cost` take netuid positionally)",
+   "names": [
+    "subnets",
+    "show",
+    "create",
+    "register",
+    "burn",
+    "price"
+   ],
+   "row": 181
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`subnets metagraph`",
+   "new": "`subnets metagraph NETUID` / `query metagraph --netuid N --json`",
+   "names": [
+    "subnets"
+   ],
+   "row": 182
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`subnets register --netuid 0`",
+   "new": "`subnets register --netuid 0` — unchanged; registration is now burn-based (wraps `root_register`)",
+   "names": [
+    "subnets"
+   ],
+   "row": 183
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`subnets start` / `check-start`",
+   "new": "`sudo start` / `sudo check-start`",
+   "names": [
+    "subnets",
+    "check"
+   ],
+   "row": 184
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`subnets set-identity` / `get-identity` / `set-symbol`",
+   "new": "`sudo set-identity` / `sudo get-identity` / `sudo set-symbol`",
+   "names": [
+    "subnets",
+    "get",
+    "set"
+   ],
+   "row": 185
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`subnets mechanisms ...`",
+   "new": "`sudo mechanisms ...`",
+   "names": [
+    "subnets"
+   ],
+   "row": 186
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`weights commit` / `reveal`",
+   "new": "`weights commit` / `reveal` — and **`weights set` now exists** (auto commit-reveal); prefer it",
+   "names": [
+    "weights",
+    "reveal"
+   ],
+   "row": 187
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`axon set` / `reset`",
+   "new": "same names / `tx serve-axon`, `tx reset-axon`",
+   "names": [
+    "axon",
+    "reset"
+   ],
+   "row": 188
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`proxy create/add/remove/kill/execute`",
+   "new": "same names",
+   "names": [
+    "proxy"
+   ],
+   "row": 189
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`config add-proxy` / `proxies` / `remove-proxy`",
+   "new": "`proxy book add` / `list` / `remove`",
+   "names": [
+    "config",
+    "proxies",
+    "remove"
+   ],
+   "row": 190
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`crowd create/contribute/withdraw/finalize/update/refund/dissolve`",
+   "new": "`tx create-crowdloan`, `tx contribute-crowdloan`, ... (`crowd` keeps the reads: `list`, `info`, `contributors`)",
+   "names": [
+    "crowd"
+   ],
+   "row": 191
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`liquidity add/list/modify/remove`",
+   "new": "**removed** (chain feature retired)",
+   "names": [
+    "liquidity"
+   ],
+   "row": 192
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`view dashboard`",
+   "new": "**removed**",
+   "names": [
+    "view"
+   ],
+   "row": 193
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`utils convert` / `latency`",
+   "new": "same names",
+   "names": [
+    "utils",
+    "latency"
+   ],
+   "row": 194
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`deriv quote/positions/market/open/topup/close`",
+   "new": "**removed** — chain feature not available on current runtime",
+   "names": [
+    "deriv"
+   ],
+   "row": 195
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "any other chain read",
+   "new": "`btcli query <name>` — `btcli query --help` lists all of them",
+   "names": [],
+   "row": 196
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "any other mutation",
+   "new": "`btcli tx <name>` — `btcli tx --help`, or `btcli call Pallet.function --args '{...}'` for raw extrinsics",
+   "names": [],
+   "row": 197
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`root subscribe --hotkey X --amount N` (added root stake)",
+   "new": "`stake add --netuid 0 --hotkey X --amount N`",
+   "names": [
+    "root"
+   ],
+   "row": 198
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`root show --hotkey X` (one fund in detail)",
+   "new": "`root list X`",
+   "names": [
+    "root"
+   ],
+   "row": 199
+  },
+  {
+   "section": "Command mapping",
+   "anchor": "command-mapping",
+   "old": "`root show` with no args (pick from your positions)",
+   "new": "`root list --mine`, then `root list X`",
+   "names": [
+    "root"
+   ],
+   "row": 200
+  }
+ ]
+}
