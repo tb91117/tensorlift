@@ -1,8 +1,16 @@
 tensorlift
 Copyright 2026 tensorlift contributors
 
-This product includes data derived from the Bittensor documentation and SDK
-source code (https://github.com/RaoFoundation/subtensor and
-https://github.com/RaoFoundation/bittensor), licensed under the Apache License,
-Version 2.0: the table rows of docs/migration.mdx in src/tensorlift/data/guide.json
-and the public API member lists in src/tensorlift/data/api.json.
+This product includes data derived from the Bittensor documentation and SDK source code:
+
+- From https://github.com/RaoFoundation/subtensor, licensed under the Apache License, Version 2.0:
+  the table rows of docs/migration.mdx (src/tensorlift/data/guide.json) and the public API member
+  lists of bittensor 11 (src/tensorlift/data/api.json).
+- From https://github.com/RaoFoundation/bittensor, licensed under the MIT License
+  (Copyright (c) 2025 The Opentensor Foundation, Copyright (c) 2025 Yuma Rao): the public API member
+  lists of bittensor 9.12.2 and 10.5.0 (src/tensorlift/data/api.json).
+
+The module that `tensorlift apply` writes into a project (src/tensorlift/data/bt_compat.py) is
+tensorlift's own code. It reproduces the command-line flags and defaults of bittensor v10 so that
+existing launch commands keep working; it contains no code copied from bittensor. Projects may use,
+change and relicense the generated file freely.

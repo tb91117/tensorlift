@@ -1,0 +1,38 @@
+name: drift
+
+# Weekly: has the official migration guide, or the newest bittensor 11 release, moved away from
+# what tensorlift's rules and rewrites assume?
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Migration guide tables vs src/tensorlift/data/guide.json
+        run: python scripts/parse_guide.py --check
+
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tensorlift and the newest bittensor 11
+        run: python -m pip install -e ".[dev]" "bittensor>=11,<12"
+      - name: Rewrites and bt_compat against the newest SDK
+        run: |
+          python -c "import bittensor; print(bittensor.__version__)"
+          pytest -q -rs tests/test_v11.py tests/test_shim.py

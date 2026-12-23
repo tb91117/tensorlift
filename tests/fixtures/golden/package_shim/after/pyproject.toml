@@ -1,0 +1,10 @@
+[project]
+name = "mysubnet"
+version = "1.2.0"
+requires-python = ">=3.10"
+dependencies = ["bittensor[torch]>=11,<12", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]

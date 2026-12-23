@@ -401,6 +401,8 @@ class PythonScanner:
         name = node.attr
         if isinstance(node.value, ast.Name) and node.value.id in ("self", "cls"):
             return
+        if isinstance(node.value, ast.Attribute) and node.value.attr in self.cat.v11_namespaces:
+            return  # client.hyperparameters.min_allowed_weights(...) is already the v11 call
         rule = self.cat.subtensor.get(name)
         if not rule or name in self.cat.v11_subtensor or len(name) < 12:
             return

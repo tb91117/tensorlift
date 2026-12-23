@@ -40,6 +40,7 @@ class Rule:
     packages: tuple[str, ...] = ()
     when: str = ""
     flags: tuple[str, ...] = ()
+    trap: str = ""  # set for silent behaviour changes: what happens without an error
 
     @property
     def url(self) -> str:
@@ -60,6 +61,8 @@ class Rule:
             d["old"] = self.old
         if self.alternatives:
             d["alternatives"] = [{"old": o, "v11": n} for o, n in self.alternatives]
+        if self.trap:
+            d["trap"] = self.trap
         return d
 
 

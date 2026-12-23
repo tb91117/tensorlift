@@ -1,0 +1,34 @@
+38 rewrites in 10 files changed
+findings: 50 before, 13 after (37 resolved)
+
+Rewritten, by rule
+      8  TL050                    bittensor pinned below 11
+      8  TL070                    btcli wallet flag renamed
+      4  TL052                    bittensor-cli is superseded (btcli ships inside bittensor 11)
+      4  TL060                    BT_SUBTENSOR_NETWORK became BT_NETWORK
+      2  TL053                    bittensor-wallet is superseded (bittensor.wallet ships inside bittensor 11)
+      2  TL074                    btcli --no-prompt became --yes
+      2  TL075                    btcli JSON flag renamed
+      2  TL080                    btcli subnet owner command moved under sudo
+      1  TL071                    btcli hotkey flag renamed
+      1  TL076                    btcli MEV flag renamed
+      1  TL077                    btcli --proxy became --proxy-for
+      1  TL078                    btcli sudo set --param became --name
+      1  TL081                    btcli config proxy book moved
+      1  TL085                    Spec 448 btcli root command that no longer exists
+
+Left for a person: 13 findings  rewrite: 7   review: 6   redesign: 0
+      4  review    TL086                    Launch flag that the v10 SDK parsed for you (bt.config)
+      3  rewrite   TL062                    BT_WALLET_NAME became BT_WALLET
+      2  rewrite   TL073                    btcli network flag renamed
+      1  rewrite   TL050                    bittensor pinned below 11
+      1  rewrite   TL082                    btcli crowd mutations moved to btcli tx
+      1  review    TL063                    Environment variable that bittensor 11 no longer reads
+      1  review    TL065                    Network alias removed in v11 (dev, rao, latent-lite)
+
+Not rewritten, and why
+      3  TL062                    docker-compose.yml:5 reads BT_WALLET_NAME itself: rename the reads and settings together
+      2  TL073                    more than one flag would become --network: keep one by hand
+      1  TL050                    a compiled lock file: change the input requirements and compile it again
+
+Written. Review with `git diff`; `tensorlift scan` lists what is left.

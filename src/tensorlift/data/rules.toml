@@ -263,7 +263,7 @@ title = "Balance.tao raises on alpha balances in v11"
 action = "review"
 v11 = "`.amount` for the value in its own currency; the stake-value-for-coldkey read to value alpha in TAO"
 guide = "money-and-balance"
-note = "Silent change: v10 returned a number for any balance; v11 raises on subnet (alpha) balances."
+note = "Behaviour change: v10 returned a number for any balance; v11 raises on subnet (alpha) balances."
 
 [[rule]]
 id = "TL043"
@@ -299,6 +299,16 @@ title = "Manual commit/reveal: v11 set_weights selects commit-reveal itself"
 action = "review"
 v11 = "drop manual commit/reveal scheduling and call `bt.SetWeights` (keep `bt.CommitWeights` / `bt.RevealWeights` only for salt-based commits)"
 guide = "weights-children-and-take"
+
+[[rule]]
+id = "TL047"
+kind = "env"
+pattern = "[\"'](set_tempo|set_activity_cutoff_factor)[\"']|\\bSubtensorModule\\.(set_tempo|set_activity_cutoff_factor)\\b"
+title = "SubtensorModule set_tempo / set_activity_cutoff_factor are no-op calls now"
+action = "review"
+v11 = "`AdminUtils::sudo_set_tempo` / `sudo_set_activity_cutoff_factor`, `bt.SetHyperparameter`, or `btcli sudo set --name tempo|activity_cutoff_factor`"
+guide = "chain-behavior-changes"
+note = "The old call indices stay as deprecated compatibility entry points."
 
 # ------------------------------------------------------------ requirements
 
@@ -391,6 +401,15 @@ title = "Environment variable that bittensor 11 no longer reads"
 action = "review"
 v11 = "nothing: the SDK never parses CLI args, logging is standard `logging`, and the Axon stack is gone"
 guide = "environment-variables-and-configuration"
+
+[[rule]]
+id = "TL065"
+kind = "env"
+pattern = "(?:--subtensor\\.network|--network|--chain|(?:\\b|_)[Nn][Ee][Tt][Ww][Oo][Rr][Kk]\\s*=)[\\s=]*[\"']?(?:dev|rao|latent-lite)(?![\\w-])"
+title = "Network alias removed in v11 (dev, rao, latent-lite)"
+action = "review"
+v11 = "pass the endpoint URL (`ws://...` / `wss://...`); `finney`, `test`, `archive` and `local` still work"
+guide = "connecting"
 
 [[rule]]
 id = "TL064"
@@ -556,3 +575,35 @@ action = "review"
 v11 = "define the flag in your own argparse (or drop it); the v11 SDK reads nothing from sys.argv"
 guide = "environment-variables-and-configuration"
 note = "Operators' scripts keep passing these flags. After the upgrade they only work if the neuron defines them itself."
+
+# ------------------------------------------------------------------ traps
+#
+# Silent behaviour changes: code that keeps running on bittensor 11 without an
+# error but does something different. `tensorlift traps PATH` lists only
+# these, and every report marks them. Keys are rule ids, generated ones
+# (TLS.*, TLM.*) included; each sentence restates the migration guide.
+
+[traps]
+TL033 = "Plain AddStake, RemoveStake, SwapStake and cross-subnet MoveStake now apply a 5% price bound: a large stake that used to go through at any price fails with SlippageTooHigh, and the failure comes back as a result, not an exception."
+TL040 = "version_key now defaults to 0 instead of the SDK version number: a subnet that checks the key rejects the weights, and the failure comes back as a result, not an exception."
+TL041 = "Weights and bonds read from the chain are already 0..1 floats: dividing them by 65535 keeps running and makes every value 65535 times too small."
+TL018 = "Chain failures now come back in the result instead of raising: an except clause written for these exceptions no longer catches a failed transaction, and the code carries on as if it had worked unless it checks result.success."
+TL045 = "The chain error is now InsufficientTaoBalance or InsufficientAlphaBalance: a string check for InsufficientBalance stops matching, without an error."
+TL047 = "The chain accepts the call, charges the fee and returns success without changing the tempo or the activity cutoff."
+TL060 = "bittensor 11 reads BT_NETWORK: with only BT_SUBTENSOR_NETWORK set, a client created without a network argument connects to its default network."
+TL061 = "bittensor 11 ignores BT_SUBTENSOR_CHAIN_ENDPOINT: a client created without a network argument connects to its default network, not the endpoint you set."
+TL062 = "bittensor 11 reads BT_WALLET: with only BT_WALLET_NAME set, a Wallet created without a name opens the wallet called default."
+TL063 = "Setting one of these has no effect in bittensor 11, and nothing reports it."
+TL086 = "A neuron that parses its flags with parse_known_args drops a flag it no longer defines without an error: --subtensor.network test would leave it on the default network."
+"TLS.weights" = "The result is now {uid: {uid: weight}} with 0..1 floats, not a list of (uid, [(uid, u16)]) pairs: index-based code can still run on the dict and read the wrong values."
+"TLS.bonds" = "The result is now {uid: {uid: bond}} with 0..1 floats, not a list of (uid, [(uid, u16)]) pairs: index-based code can still run on the dict and read the wrong values."
+"TLS.max_weight_limit" = "v10 returned a 0..1 float; v11 returns the raw u16 integer (65535 is the whole range): a comparison against normalized weights stops limiting anything."
+"TLS.set_children" = "Float proportions 0..1 keep working, but a plain int is now the raw u64 share: children=[(1, hotkey)] meant 100% in v10 and almost nothing in v11."
+"TLS.set_delegate_take" = "A float take 0..1 keeps working, but a plain int is now the raw u16 value: take=1 means 1/65535."
+"TLS.add_stake" = "AddStake applies a 5% price bound by default: a large stake that used to go through fails with SlippageTooHigh, returned as a result (no exception) unless you pass slippage_protection=False or a limit."
+"TLS.add_stake_multiple" = "Each AddStake applies a 5% price bound by default: a large stake that used to go through fails with SlippageTooHigh, returned as a result (no exception)."
+"TLS.unstake" = "RemoveStake applies a 5% price bound by default: a large unstake that used to go through fails with SlippageTooHigh, returned as a result (no exception) unless you pass slippage_protection=False or a limit."
+"TLS.unstake_multiple" = "Each RemoveStake applies a 5% price bound by default: a large unstake that used to go through fails with SlippageTooHigh, returned as a result (no exception)."
+"TLS.swap_stake" = "SwapStake applies a 5% price bound by default: a swap that used to go through at any price fails with SlippageTooHigh, returned as a result (no exception)."
+"TLS.move_stake" = "A cross-subnet MoveStake applies a 5% price bound by default and no longer caps the amount after the alpha fee: moving the full balance can fail, returned as a result (no exception)."
+"TLS.get_all_commitments" = "client.subnets.commitments still maps hotkey to commitment, but each value is a NeuronCommitment object (the text is .value), not a string: comparing it with a string keeps running and never matches, and formatting it prints the object."

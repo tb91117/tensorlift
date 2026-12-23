@@ -1,0 +1,25 @@
+27 rewrites in 5 files changed, 1 new: mysubnet/bt_compat.py
+findings: 34 before, 2 after (32 resolved)
+
+Rewritten, by rule
+      8  TL011                    bt.logging is gone
+      5  TL012                    bt.config / bt.Config argparse machinery is gone
+      2  TL031                    config= construction is gone
+      2  TL050                    bittensor pinned below 11
+      2  TL052                    bittensor-cli is superseded (btcli ships inside bittensor 11)
+      2  TLS.metagraph            Subtensor.metagraph is gone in v11
+      1  TL053                    bittensor-wallet is superseded (bittensor.wallet ships inside bittensor 11)
+      1  TL070                    btcli wallet flag renamed
+      1  TL073                    btcli network flag renamed
+      1  TL075                    btcli JSON flag renamed
+      1  TLM.n                    Metagraph.n is gone (v11 metagraphs hold per-neuron records, no arrays)
+      1  TLS.get_current_block    Subtensor.get_current_block is gone in v11
+
+Left for a person: 2 findings  rewrite: 1   review: 1   redesign: 0
+      1  rewrite   TL011                    bt.logging is gone
+      1  review    TL054                    bittensor[torch] extra does not exist in v11
+
+Not rewritten, and why
+      1  TL011                    v10 ignored this argument and always switched debug on; bt_compat.set_debug would honour it: write the call you mean
+
+Written. Review with `git diff`; `tensorlift scan` lists what is left.

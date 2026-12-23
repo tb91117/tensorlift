@@ -1,0 +1,7 @@
+name: mysubnet
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - bittensor==10.5.0
+      - bittensor-cli==9.12.0

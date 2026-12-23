@@ -19,15 +19,15 @@
 <body>
 <main>
   <h1>tensorlift</h1>
-  <p class="tag">Find everything that must change to move a Bittensor subnet from SDK v9/v10 to v11, in one read-only scan.</p>
+  <p class="tag">Upgrade a Bittensor subnet from SDK v9/v10 to v11: find every change, make the mechanical ones automatically, and flag the silent ones.</p>
   <video controls preload="metadata" poster="media/poster.jpg" src="media/tensorlift-draft.mp4"></video>
   <p class="small">Demo and pitch, first draft (91 s, December 18, 2026). 2026 Bittensor Global Hackathon, Developer Tools &amp; Infrastructure track.</p>
   <ul>
     <li>Code, setup and docs: <a href="https://github.com/tb91117/tensorlift">github.com/tb91117/tensorlift</a></li>
-    <li>Results on three live subnets and the official template: <a href="https://github.com/tb91117/tensorlift/blob/main/docs/evidence.md">docs/evidence.md</a></li>
+    <li>Results on three live subnets and the official template (<code>apply</code> resolves 84% of the findings): <a href="https://github.com/tb91117/tensorlift/blob/main/docs/evidence.md">docs/evidence.md</a></li>
     <li>Every rule and its v11 replacement: <a href="https://github.com/tb91117/tensorlift/blob/main/docs/rules.md">docs/rules.md</a></li>
   </ul>
-  <p>Try it: <code>pip install git+https://github.com/tb91117/tensorlift</code> then <code>tensorlift scan path/to/subnet</code></p>
+  <p>Try it: <code>pip install git+https://github.com/tb91117/tensorlift</code>, then in your subnet: <code>tensorlift scan .</code>, <code>tensorlift apply . --diff</code>, <code>tensorlift traps .</code></p>
 </main>
 </body>
 </html>

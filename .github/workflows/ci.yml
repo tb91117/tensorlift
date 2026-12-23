@@ -14,12 +14,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         include:
-          - { os: ubuntu-latest, python: "3.10" }
-          - { os: ubuntu-latest, python: "3.12" }
-          - { os: ubuntu-latest, python: "3.14" }
           - { os: windows-latest, python: "3.12" }
+          - { os: macos-latest, python: "3.12" }
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,17 +36,45 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Tests
-        run: pytest -q
+        run: pytest -q -rs
       - name: Smoke test the CLI
         run: |
           tensorlift --version
           tensorlift scan tests/fixtures/legacy_subnet --format sarif -o legacy.sarif
+          tensorlift scan tests/fixtures/legacy_subnet --format html -o legacy.html
           tensorlift scan tests/fixtures/migrated_subnet --fail-on rewrite
+          tensorlift traps tests/fixtures/legacy_subnet
+      - name: Smoke test apply on a copy
+        run: |
+          work="$RUNNER_TEMP/apply-smoke"
+          cp -R tests/fixtures/legacy_subnet "$work"
+          # a dry run writes nothing, and --check fails while there is something to rewrite
+          if tensorlift apply "$work" --check; then echo "expected --check to fail"; exit 1; fi
+          git diff --no-index --quiet tests/fixtures/legacy_subnet "$work"
+          tensorlift apply "$work" --write --html "$RUNNER_TEMP/apply.html"
+          tensorlift apply "$work" --check
+          python -m compileall -q "$work"
+          tensorlift scan "$work" --format json -o "$RUNNER_TEMP/after.json"
       - name: Rule reference is up to date
         if: matrix.os == 'ubuntu-latest'
         run: |
-          tensorlift rules --format md > /tmp/rules.md
-          diff -u docs/rules.md /tmp/rules.md
+          tensorlift rules --format md > "$RUNNER_TEMP/rules.md"
+          diff -u docs/rules.md "$RUNNER_TEMP/rules.md"
+
+  v11-sdk:
+    # The rewrites and the generated bt_compat module against the real bittensor 11 (no Windows build).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tensorlift and bittensor 11
+        run: python -m pip install -e ".[dev]" "bittensor>=11,<12"
+      - name: bittensor version
+        run: python -c "import bittensor; print(bittensor.__version__); assert bittensor.__version__.startswith('11.')"
+      - name: Tests against the real SDK
+        run: pytest -q -rs tests/test_v11.py tests/test_shim.py tests/test_golden.py
 
   package:
     runs-on: ubuntu-latest
@@ -56,8 +87,12 @@ jobs:
         run: |
           python -m pip install build
           python -m build
-      - name: Install the wheel in a clean venv and scan
+      - name: Install the wheel in a clean venv and run it
         run: |
           python -m venv /tmp/clean
           /tmp/clean/bin/pip install dist/*.whl
-          cd /tmp && /tmp/clean/bin/tensorlift scan "$GITHUB_WORKSPACE/tests/fixtures/legacy_subnet" | head -5
+          cp -R tests/fixtures/legacy_subnet /tmp/legacy
+          cd /tmp
+          /tmp/clean/bin/tensorlift scan /tmp/legacy | head -5
+          /tmp/clean/bin/tensorlift apply /tmp/legacy --write | head -5
+          test -f /tmp/legacy/neurons/bt_compat.py || test -f /tmp/legacy/bt_compat.py

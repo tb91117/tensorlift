@@ -1,0 +1,6 @@
+name: mysubnet
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - bittensor>=11,<12

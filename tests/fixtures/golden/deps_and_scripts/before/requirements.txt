@@ -1,0 +1,5 @@
+# runtime
+bittensor==10.5.0 ; python_version >= "3.10"  # pinned for the old API
+bittensor-wallet==4.0.1
+torch>=2.1
+-e git+https://github.com/example/tool.git#egg=tool

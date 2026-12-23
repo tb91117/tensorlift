@@ -1,0 +1,4 @@
+[packages]
+bittensor = "==10.5.0"
+bittensor-cli = "*"
+requests = "*"

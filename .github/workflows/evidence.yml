@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Scan pinned subnet repos
-        run: python scripts/evidence.py --out reports
+        run: python scripts/evidence.py --out reports --apply
       - name: Summary
         run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

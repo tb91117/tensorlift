@@ -48,7 +48,9 @@ def classify(relpath: str) -> tuple[str, str] | None:
         return ("requirements", "deps")
     if name == "pyproject.toml":
         return ("pyproject", "deps")
-    if name in ("setup.cfg", "pipfile"):
+    if name == "pipfile":
+        return ("pyproject", "deps")  # TOML tables of name = "spec", like poetry's
+    if name == "setup.cfg":
         return ("requirements", "deps")
     if name in ("environment.yml", "environment.yaml", "conda.yml", "conda.yaml"):
         return ("requirements", "deps")
@@ -231,11 +233,12 @@ class TextScanner:
     # ------------------------------------------------------------- btcli / env
 
     def _logical_lines(self):
-        """Yield (first line number, [(line number, text), ...]) with backslash continuations joined."""
+        """Yield [(line number, text), ...] groups: a trailing backslash (or a PowerShell backtick) continues."""
         group: list[tuple[int, str]] = []
+        marks = ("\\", "`") if self.path.lower().endswith(".ps1") else ("\\",)
         for i, raw in enumerate(self.lines, 1):
             group.append((i, raw))
-            if raw.rstrip().endswith(("\\", "`")) and not raw.rstrip().endswith("```"):
+            if raw.rstrip().endswith(marks):
                 continue
             yield group
             group = []

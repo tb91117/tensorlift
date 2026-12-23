@@ -1,0 +1,4 @@
+# runtime
+bittensor>=11,<12 ; python_version >= "3.10"  # pinned for the old API
+torch>=2.1
+-e git+https://github.com/example/tool.git#egg=tool

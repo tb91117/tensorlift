@@ -1,0 +1,30 @@
+23 rewrites in 2 files changed
+findings: 26 before, 3 after (23 resolved)
+
+Rewritten, by rule
+      7  TL011                    bt.logging is gone
+      2  TL001                    Import from a v10 module path that does not exist in v11
+      2  TLS.is_hotkey_registered Subtensor.is_hotkey_registered is gone in v11
+      1  TL002                    bittensor_wallet is superseded by bittensor.wallet
+      1  TL043                    Balance method removed in v11
+      1  TLM.n                    Metagraph.n is gone (v11 metagraphs hold per-neuron records, no arrays)
+      1  TLS.get_balance          Subtensor.get_balance is gone in v11
+      1  TLS.get_balances         Subtensor.get_balances is gone in v11
+      1  TLS.get_current_block    Subtensor.get_current_block is gone in v11
+      1  TLS.get_uid_for_hotkey_on_subnet Subtensor.get_uid_for_hotkey_on_subnet is gone in v11
+      1  TLS.is_hotkey_registered_any Subtensor.is_hotkey_registered_any is gone in v11
+      1  TLS.is_hotkey_registered_on_subnet Subtensor.is_hotkey_registered_on_subnet is gone in v11
+      1  TLS.metagraph            Subtensor.metagraph is gone in v11
+      1  TLS.min_allowed_weights  Subtensor.min_allowed_weights is gone in v11
+      1  TLS.set_weights          Subtensor.set_weights is gone in v11
+
+Left for a person: 3 findings  rewrite: 2   review: 1   redesign: 0
+      1  rewrite   TL011                    bt.logging is gone
+      1  rewrite   TLS.set_weights          Subtensor.set_weights is gone in v11
+      1  review    TL040                    set_weights without version_key: v11 defaults it to 0
+
+Not rewritten, and why
+      1  TL011                    prefix=/suffix= have no stdlib equivalent; fold them into the message
+      1  TLS.set_weights          no version_key: v10 sent the SDK version number, bt.SetWeights sends 0. Pass your subnet's key, then rewrite
+
+Written. Review with `git diff`; `tensorlift scan` lists what is left.

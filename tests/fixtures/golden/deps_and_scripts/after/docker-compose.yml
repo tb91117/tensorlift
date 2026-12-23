@@ -1,0 +1,7 @@
+services:
+  miner:
+    build: .
+    environment:
+      - BT_WALLET_NAME=${BT_WALLET_NAME:-miner}
+      - BT_NETWORK=test
+    command: python -m neurons.miner --subtensor.network test

@@ -20,7 +20,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from importlib import resources
 
@@ -312,6 +312,16 @@ def load() -> Catalog:
         )
         for name, new in RESULT_ATTRS.items()
     }
+
+    # Silent behaviour changes, keyed by rule id (hand-written or generated).
+    traps: dict = raw.get("traps", {})
+    for table in (rules, subtensor, metagraph, result_attrs):
+        for key, rule in table.items():
+            if rule.id in traps:
+                table[key] = replace(rule, trap=traps[rule.id])
+    unknown = set(traps) - {r.id for t in (rules, subtensor, metagraph, result_attrs) for r in t.values()}
+    if unknown:
+        raise ValueError(f"traps for unknown rules: {sorted(unknown)}")
 
     v11_names = set(api["v11"]["exports"]) | set(api["v11"]["intents"]) | set(api["v11"]["modules"])
     v11_names |= {"__version__", "subtensor", "wallet", "config"}
